@@ -1,7 +1,14 @@
+//
+//  OnboardingView.swift
+//  Sanaa
+//
+//  Created by Nada on 12/22/26.
+//
+
 import SwiftUI
 import Playgrounds
 
-struct ContentView: View {
+struct OnboardingView: View {
     var body: some View {
         Text("Hello, world!")
             .padding()
@@ -9,7 +16,7 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    OnboardingView()
 }
 
 #Playground {
