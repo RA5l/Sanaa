@@ -4,6 +4,13 @@
 <dict>
 	<key>CKSharingSupported</key>
 	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>ReadexPro-Regular.ttf</string>
+		<string>ReadexPro-Medium.ttf</string>
+		<string>ReadexPro-SemiBold.ttf</string>
+		<string>ReadexPro-Bold.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
