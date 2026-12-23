@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum ReadexWeight: String {
     case regular = "ReadexPro-Regular"
@@ -13,11 +14,57 @@ extension Font {
     }
 
     static let appLargeTitle = readex(34, .bold, relativeTo: .largeTitle)
-    static let appTitle = readex(28, .bold, relativeTo: .title)
+    static let appTitle = readex(22, .semibold, relativeTo: .title2)
     static let appHeadline = readex(17, .semibold, relativeTo: .headline)
     static let appBody = readex(17, .regular, relativeTo: .body)
-    static let appCallout = readex(16, .regular, relativeTo: .callout)
+    static let appCallout = readex(15, .regular, relativeTo: .callout)
     static let appFootnote = readex(13, .regular, relativeTo: .footnote)
-    static let appCardTitle = readex(36, .bold, relativeTo: .largeTitle)
-    static let appButton = readex(22, .bold, relativeTo: .title2)
+    static let appCaption = readex(11, .medium, relativeTo: .caption)
+    static let appButton = readex(17, .semibold, relativeTo: .headline)
+    static let appLargeButton = readex(22, .bold, relativeTo: .title2)
+}
+
+extension Color {
+    init(hex: UInt32) {
+        self.init(
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255
+        )
+    }
+
+    static let gift = Color(hex: 0x8F6420)
+    static let cardBorder = Color(hex: 0xE5E5EA)
+    static let fieldFill = Color(hex: 0xF2F2F7)
+    static var secondaryInk: Color { Color.ink.opacity(0.6) }
+
+    static func category(_ id: String?) -> Color {
+        switch id {
+        case "personalCare": Color(hex: 0x14B8C4)
+        case "religious": Color(hex: 0x8F6420)
+        case "health": Color(hex: 0x16B364)
+        case "hospitality": Color(hex: 0xFFC107)
+        case "home": Color(hex: 0x3B82F6)
+        case "social": Color(hex: 0x8B5CF6)
+        default: Color(hex: 0xFF5A36)
+        }
+    }
+}
+
+enum Theme {
+    @MainActor
+    static func applyAppearance() {
+        let ink = UIColor(named: "Ink") ?? .label
+        let largeTitle = UIFont(name: ReadexWeight.bold.rawValue, size: 34) ?? .boldSystemFont(ofSize: 34)
+        let title = UIFont(name: ReadexWeight.semibold.rawValue, size: 17) ?? .boldSystemFont(ofSize: 17)
+        UINavigationBar.appearance().largeTitleTextAttributes = [.font: largeTitle, .foregroundColor: ink]
+        UINavigationBar.appearance().titleTextAttributes = [.font: title, .foregroundColor: ink]
+    }
+}
+
+extension View {
+    func arabicPreview() -> some View {
+        environment(\.locale, Locale(identifier: "ar"))
+            .environment(\.layoutDirection, .rightToLeft)
+    }
 }
