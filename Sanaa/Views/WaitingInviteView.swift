@@ -1,3 +1,11 @@
+//
+//  WaitingInviteView.swift
+//  Sanaa
+//
+//  Created by Nada on 13/07/1448 AH.
+//
+
+
 import SwiftUI
 import AVFoundation
 
