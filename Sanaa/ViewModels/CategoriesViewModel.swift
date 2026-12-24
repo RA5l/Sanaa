@@ -6,3 +6,69 @@
 //
 
 import Foundation
+import UIKit
+import Observation
+
+@MainActor
+@Observable
+final class CategoriesViewModel {
+    var category: String?
+    var selection: [String] = []
+    var queue: [String] = []
+    var covers: [String: Data] = [:]
+    var customPhotos: [String: [String: Data]] = [:]
+    var error: String?
+
+    var categories: [String] {
+        TaskLibrary.categories + covers.keys.sorted()
+    }
+
+    var titles: [String] {
+        guard let category else { return [] }
+        return (TaskLibrary.titles[category] ?? []) + (customPhotos[category] ?? [:]).keys.sorted()
+    }
+
+    func toggle(_ title: String) {
+        if selection.contains(title) {
+            selection.removeAll { $0 == title }
+        } else {
+            selection.append(title)
+        }
+    }
+
+    func addCustom(_ name: String, photo: Data) {
+        if let category {
+            guard !titles.contains(name) else {
+                error = "المهمة موجودة في هذا القسم"
+                return
+            }
+            customPhotos[category, default: [:]][name] = photo
+            selection.append(name)
+        } else {
+            guard !categories.contains(name) else {
+                error = "القسم موجود مسبقًا"
+                return
+            }
+            covers[name] = photo
+        }
+    }
+
+    func image(for title: String) -> UIImage? {
+        if let category, let data = customPhotos[category]?[title] {
+            return UIImage(data: data)
+        }
+        guard let asset = TaskLibrary.images[title] else { return nil }
+        return UIImage(named: asset)
+    }
+
+    func saveCurrent(in store: DataStore) {
+        guard let category, let title = queue.first,
+              let photo = customPhotos[category]?[title] ?? image(for: title)?.pngData() else {
+            error = "تعذر تحميل صورة المهمة"
+            return
+        }
+        store.addTask(title: title, photo: photo, categoryName: category)
+        selection.removeAll { $0 == title }
+        queue.removeFirst()
+    }
+}
