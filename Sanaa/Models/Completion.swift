@@ -8,18 +8,19 @@
 import Foundation
 import SwiftData
 
-/// "This task was done on this day." A new day starts unchecked.
 @Model
 final class Completion {
     @Attribute(.unique) var id: String
     var itemID: UUID
     var date: Date
+    var rewardID: UUID?
     var needsUpload: Bool = true
 
-    init(itemID: UUID, date: Date = Date()) {
+    init(itemID: UUID, date: Date = Date(), rewardID: UUID? = nil) {
         self.id = Completion.makeID(itemID: itemID, date: date)
         self.itemID = itemID
         self.date = date
+        self.rewardID = rewardID
     }
 
     static func makeID(itemID: UUID, date: Date) -> String {

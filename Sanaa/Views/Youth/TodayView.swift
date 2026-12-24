@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 struct TodayView: View {
-    var store: DataStore = .shared
+    let container: AppContainer
     var onAllDone: () -> Void = {}
     @Query(filter: #Predicate<RoutineItem> { !$0.isRemoved }, sort: \RoutineItem.order)
     private var items: [RoutineItem]
@@ -32,29 +32,41 @@ struct TodayView: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
+            let today = RoutineRules.todayItems(from: items, on: context.date)
             let done = model.completedIDs(completions, on: context.date)
-            let current = items.first { !done.contains($0.id) }
+            let current = today.first { !done.contains($0.id) }
             VStack(spacing: 18) {
                 if let current {
-                    TaskProgress(items: items, current: current.id, done: done)
+                    TaskProgress(items: today, current: current.id, done: done)
                     ZStack {
-                        YouthTaskCard(item: current, speak: { model.speak(current.title) }) {
-                            model.finish(current, store: store)
+                        if current.kind == .box {
+                            GiftView(viewModel: container.giftViewModel(for: current))
+                                .id(current.id)
+                                .transition(cardTransition)
+                        } else {
+                            YouthTaskCard(item: current, speak: { model.speak(current.title) }) {
+                                model.finish(current, store: container.store)
+                            }
+                            .id(current.id)
+                            .transition(cardTransition)
                         }
-                        .id(current.id)
-                        .transition(cardTransition)
                     }
                     .allowsHitTesting(model.previousTitle == nil)
                 } else {
-                    Spacer()
-                    Text(items.isEmpty ? "لا توجد مهام اليوم" : "أحسنت! خلصت مهام اليوم")
-                        .font(.appTitle).multilineTextAlignment(.center)
-                    Spacer()
+                    DayState(isEmpty: today.isEmpty)
+                        .transition(.scale(scale: 0.8).combined(with: .opacity))
                 }
+            }
+            .task(id: current?.id) {
+                guard let current, current.kind == .task else { return }
+                do {
+                    try await Task.sleep(for: .seconds(duration))
+                    model.speak(current.title)
+                } catch { return }
             }
             .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: duration),
                        value: current?.id)
-            .onChange(of: !items.isEmpty && current == nil) { _, finished in
+            .onChange(of: !today.isEmpty && current == nil) { _, finished in
                 if finished { onAllDone() }
             }
         }
@@ -115,6 +127,36 @@ private struct TaskProgress: View {
     }
 }
 
+private struct DayState: View {
+    let isEmpty: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 28) {
+            Spacer()
+            Group {
+                if isEmpty {
+                    Image(systemName: "sun.max.fill")
+                        .symbolEffect(.breathe)
+                } else {
+                    Image(systemName: "party.popper.fill")
+                        .symbolEffect(.wiggle, options: .repeat(.periodic(delay: 0.8)))
+                }
+            }
+            .font(.system(size: 110))
+            .foregroundStyle(Color(.accent))
+            .symbolEffectsRemoved(reduceMotion)
+            .accessibilityHidden(true)
+            Text(isEmpty ? "لا توجد مهام اليوم" : "أحسنت! خلصت مهام اليوم")
+                .font(.appTitle)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 private struct YouthTaskCard: View {
     let item: RoutineItem
     let speak: () -> Void
@@ -123,11 +165,7 @@ private struct YouthTaskCard: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack(spacing: 12) {
-                Button(action: speak) {
-                    Image(systemName: "speaker.wave.3.fill").font(.largeTitle)
-                        .frame(minWidth: 48, minHeight: 48)
-                }
-                .accessibilityLabel("اسمع اسم المهمة")
+                SpeakerButton(action: speak)
                 Text(item.title).font(.appCardTitle).multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7).lineLimit(3)
             }
@@ -165,7 +203,7 @@ private struct YouthTaskCard: View {
 
 #if DEBUG
 #Preview {
-    let store = DemoData.today()
-    TodayView(store: store).modelContainer(store.container)
+    let store = DemoData.caregiver()
+    TodayView(container: AppContainer(store: store)).modelContainer(store.container)
 }
 #endif

@@ -8,7 +8,6 @@
 import Foundation
 import SwiftData
 
-/// The only place that saves and reads data on the phone.
 final class DataStore {
     static let shared = DataStore(inMemory: false)
 
@@ -21,26 +20,42 @@ final class DataStore {
         self.inMemory = inMemory
         do {
             // .none: CloudSyncService does the syncing, not SwiftData.
-            // Team: add your models (like Reward.self) to this list.
             container = try ModelContainer(
-                for: RoutineItem.self, Completion.self,
+                for: RoutineItem.self, Completion.self, Reward.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none))
         } catch {
             fatalError("Could not open the database: \(error)")
         }
     }
 
+    // MARK: - Routine
+
     func items() -> [RoutineItem] {
         (try? context.fetch(FetchDescriptor<RoutineItem>(sortBy: [SortDescriptor(\.order)]))) ?? []
     }
 
-    func completions() -> [Completion] {
-        (try? context.fetch(FetchDescriptor<Completion>())) ?? []
+    private var nextOrder: Int {
+        (items().map(\.order).max() ?? 0) + 1
     }
 
-    func addTask(title: String, photo: Data?, video: Data? = nil, categoryName: String = "مهام خاصة") {
-        let order = (items().map(\.order).max() ?? 0) + 1
-        context.insert(RoutineItem(title: title, categoryName: categoryName, order: order, photo: photo, video: video))
+    func addTask(title: String, photo: Data?, video: Data? = nil, categoryName: String = "مهام خاصة",
+                 repeatRule: RepeatRule = .daily) {
+        context.insert(RoutineItem(title: title, categoryName: categoryName, order: nextOrder,
+                                   photo: photo, video: video, repeatRule: repeatRule))
+        saveAndSync()
+    }
+
+    func addBox(rewardID: UUID) {
+        context.insert(RoutineItem(title: "", order: nextOrder, kind: .box, rewardID: rewardID))
+        saveAndSync()
+    }
+
+    func reorder(_ items: [RoutineItem]) {
+        for (index, item) in items.enumerated() where item.order != index {
+            item.order = index
+            item.updatedAt = Date()
+            item.needsUpload = true
+        }
         saveAndSync()
     }
 
@@ -51,8 +66,49 @@ final class DataStore {
         saveAndSync()
     }
 
-    func markDone(_ item: RoutineItem) {
-        context.insert(Completion(itemID: item.id))
+    // MARK: - Completions
+
+    func completions() -> [Completion] {
+        (try? context.fetch(FetchDescriptor<Completion>())) ?? []
+    }
+
+    func completions(on date: Date) -> [Completion] {
+        completions().filter { Calendar.current.isDate($0.date, inSameDayAs: date) }
+    }
+
+    func markDone(_ item: RoutineItem, rewardID: UUID? = nil) {
+        context.insert(Completion(itemID: item.id, rewardID: rewardID))
+        saveAndSync()
+    }
+
+    // MARK: - Rewards
+
+    func allRewards() -> [Reward] {
+        (try? context.fetch(FetchDescriptor<Reward>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
+    }
+
+    func rewards() -> [Reward] {
+        allRewards().filter { !$0.isRemoved }
+    }
+
+    func addReward(kind: RewardKind, name: String, media: Data) {
+        context.insert(Reward(kind: kind, name: name, media: media))
+        saveAndSync()
+    }
+
+    func updateReward(_ reward: Reward, kind: RewardKind, name: String, media: Data) {
+        reward.kind = kind
+        reward.name = name
+        reward.media = media
+        reward.updatedAt = Date()
+        reward.needsUpload = true
+        saveAndSync()
+    }
+
+    func removeReward(_ reward: Reward) {
+        reward.isRemoved = true
+        reward.updatedAt = Date()
+        reward.needsUpload = true
         saveAndSync()
     }
 

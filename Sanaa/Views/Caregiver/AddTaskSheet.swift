@@ -12,12 +12,25 @@ struct AddTaskSheet: View {
     let category: String
     let image: UIImage?
     var video: Data? = nil
-    let onSave: () -> Void
+    let onSave: (RepeatRule) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var frequency = "كل يوم"
     @State private var selectedDays: Set<String> = []
     private let days = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"]
+    private let weekdays = [7, 1, 2, 3, 4, 5, 6]
+
+    private var repeatRule: RepeatRule? {
+        switch frequency {
+        case "أيام محددة":
+            let picked = days.indices.filter { selectedDays.contains(days[$0]) }.map { weekdays[$0] }
+            return picked.isEmpty ? nil : .specificDays(Set(picked))
+        case "اليوم فقط":
+            return .todayOnly(RoutineRules.dayKey(for: .now))
+        default:
+            return .daily
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -78,9 +91,6 @@ struct AddTaskSheet: View {
                     }
                     .padding(.horizontal, 16)
                     .overlay { RoundedRectangle(cornerRadius: 22).stroke(.gray.opacity(0.2)) }
-                    if frequency != "كل يوم" {
-                        Text("الحفظ متاح حاليًا للمهام اليومية فقط.").font(.appCallout)
-                    }
                 }
                 .padding()
             }
@@ -94,9 +104,11 @@ struct AddTaskSheet: View {
                         .labelStyle(.iconOnly)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("حفظ", systemImage: "checkmark", action: onSave)
-                        .labelStyle(.iconOnly)
-                        .disabled(frequency != "كل يوم" || image == nil)
+                    Button("حفظ", systemImage: "checkmark") {
+                        if let repeatRule { onSave(repeatRule) }
+                    }
+                    .labelStyle(.iconOnly)
+                    .disabled(repeatRule == nil || image == nil)
                 }
             }
         }
@@ -106,5 +118,5 @@ struct AddTaskSheet: View {
 }
 
 #Preview {
-    AddTaskSheet(title: "تقديم التمر", category: "الضيافة", image: UIImage(named: "taskHospitality3")) {}
+    AddTaskSheet(title: "تقديم التمر", category: "الضيافة", image: UIImage(named: "taskHospitality3")) { _ in }
 }

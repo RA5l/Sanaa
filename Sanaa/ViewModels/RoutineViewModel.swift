@@ -1,3 +1,10 @@
+//
+//  RoutineViewModel.swift
+//  Sanaa
+//
+//  Created by Raseel on 12/22/26.
+//
+
 import Foundation
 import Observation
 
@@ -38,14 +45,14 @@ final class RoutineViewModel {
 
     func load() {
         let date = now()
-        let all = store.routineItems().sorted { $0.order < $1.order }
+        let all = activeItems()
         todayItems = RoutineRules.todayItems(from: all, on: date)
         let todayIDs = Set(todayItems.map(\.id))
         upcomingItems = all.filter { item in
             guard case .specificDays = item.repeatRule else { return false }
             return !todayIDs.contains(item.id)
         }
-        completions = store.completions(on: RoutineRules.dayKey(for: date))
+        completions = store.completions(on: date)
         rewards = store.rewards()
     }
 
@@ -58,22 +65,8 @@ final class RoutineViewModel {
         return false
     }
 
-    func taskName(for item: RoutineItem) -> String {
-        if let templateID = item.templateID {
-            return TaskLibrary.template(id: templateID)?.name ?? templateID
-        }
-        return item.name ?? ""
-    }
-
     func rewardName(for item: RoutineItem) -> String? {
         rewards.first { $0.id == item.rewardID }?.name
-    }
-
-    func categoryID(for item: RoutineItem) -> String? {
-        if let templateID = item.templateID {
-            return TaskLibrary.template(id: templateID)?.category
-        }
-        return item.category
     }
 
     func weekdays(for item: RoutineItem) -> [Int]? {
@@ -99,25 +92,36 @@ final class RoutineViewModel {
 
     func moveToday(from source: IndexSet, to destination: Int) {
         guard let from = source.first else { return }
-        let item = todayItems[from]
-        guard RoutineRules.canMove(item, to: destination, in: todayItems, completions: completions) else { return }
-        var reordered = todayItems
-        reordered.remove(at: from)
         let index = destination > from ? destination - 1 : destination
-        reordered.insert(item, at: index)
-        let before = index > 0 ? reordered[index - 1].order : nil
-        let after = index < reordered.count - 1 ? reordered[index + 1].order : nil
-        store.move(item, to: RoutineRules.order(between: before, and: after))
+        guard RoutineRules.canMove(to: index, in: todayItems, completions: completions) else { return }
+        let item = todayItems[from]
+        var today = todayItems
+        today.remove(at: from)
+        today.insert(item, at: index)
+        var all = activeItems()
+        all.removeAll { $0.id == item.id }
+        if index + 1 < today.count, let next = all.firstIndex(where: { $0.id == today[index + 1].id }) {
+            all.insert(item, at: next)
+        } else if index > 0, let previous = all.firstIndex(where: { $0.id == today[index - 1].id }) {
+            all.insert(item, at: previous + 1)
+        } else {
+            all.append(item)
+        }
+        store.reorder(all)
         load()
     }
 
     func deleteToday(at offsets: IndexSet) {
-        offsets.map { todayItems[$0] }.forEach { store.delete($0) }
+        offsets.map { todayItems[$0] }.forEach { store.removeTask($0) }
         load()
     }
 
     func deleteUpcoming(at offsets: IndexSet) {
-        offsets.map { upcomingItems[$0] }.forEach { store.delete($0) }
+        offsets.map { upcomingItems[$0] }.forEach { store.removeTask($0) }
         load()
+    }
+
+    private func activeItems() -> [RoutineItem] {
+        store.items().filter { !$0.isRemoved }
     }
 }

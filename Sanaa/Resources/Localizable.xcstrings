@@ -1,998 +1,1575 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "common.cancel": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "app.name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنع"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إلغاء"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sanaa"
           }
         }
       }
     },
-    "common.done": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+    "common.cancel" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         }
       }
     },
-    "common.edit": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit"
+    "common.close" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعديل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         }
       }
     },
-    "common.listen": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Listen"
+    "common.done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استمع"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
     },
-    "common.ok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+    "common.edit" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حسنًا"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
           }
         }
       }
     },
-    "common.save": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
+    "common.listen" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استمع"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen"
           }
         }
       }
     },
-    "media.error.permission": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allow microphone access for Sanaa in Settings."
+    "common.ok" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسنًا"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اسمح لسنع يستخدم المايك من الإعدادات"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "media.error.recording": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recording didn't finish, try again."
+    "common.save" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما اكتمل التسجيل، جرّب مرة ثانية"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
           }
         }
       }
     },
-    "media.error.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't add the file"
+    "gift.bravo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحسنت!"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما قدرنا نضيف الملف"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Well done!"
           }
         }
       }
     },
-    "media.error.unreadable": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This file can't be opened."
+    "gift.bravo.name %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحسنت يا %@"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما قدرنا نفتح الملف"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Well done, %@!"
           }
         }
       }
     },
-    "media.error.videoTooLong": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The video must be one minute or less."
+    "gift.none" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه صندوق اليوم"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الفيديو لازم يكون دقيقة أو أقل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No box today"
           }
         }
       }
     },
-    "progress.label %lld %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of %2$lld tasks done"
+    "gift.offline" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهدية بتوصل لما يرجع الإنترنت"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خلصت %1$lld من %2$lld مهام"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your gift will arrive when the internet is back"
           }
         }
       }
     },
-    "reward.edit": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit gift"
+    "gift.open" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعديل المكافأة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
           }
         }
       }
     },
-    "reward.name": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name"
+    "link.alert.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنبيه"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاسم"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notice"
           }
         }
       }
     },
-    "reward.name.count %lld %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld"
+    "link.copyWarning" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تنسخ الرابط، أرسله من الرسائل عشان يقبله جواله"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't copy the link. Send it from Messages so their phone can accept it."
           }
         }
       }
     },
-    "reward.name.placeholder": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "e.g. Message from dad"
+    "link.error.icloud" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل دخولك في iCloud من الإعدادات"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مثلًا: رسالة من أبوه"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to iCloud from Settings"
           }
         }
       }
     },
-    "reward.new": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Give a gift"
+    "link.error.network" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما قدرنا نجهز الدعوة، تأكد من الإنترنت وحاول مرة ثانية"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تقديم مكافأة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't prepare the invitation. Check the internet and try again."
           }
         }
       }
     },
-    "reward.photo.add": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a photo"
+    "link.intro %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جوال %@ عشان توصله المهام والمكافآت"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف صورة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link %@'s phone so you can send tasks and rewards."
           }
         }
       }
     },
-    "reward.photo.subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From the camera or photos"
+    "link.later" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الربط لاحقًا"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "من الكاميرا أو الصور"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link later"
           }
         }
       }
     },
-    "reward.type": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type"
+    "link.learner" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صاحب الرحلة"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النوع"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journey owner"
           }
         }
       }
     },
-    "reward.type.photo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photo"
+    "link.linked" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الربط ✓"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صورة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked ✓"
           }
         }
       }
     },
-    "reward.type.video": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Video"
+    "link.once" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الربط مرة وحدة بس"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فيديو"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You only link once"
           }
         }
       }
     },
-    "reward.type.voice": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voice"
+    "link.requirement %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبل ما ترسل: جوال %@ لازم يكون مسجّل دخول في iCloud، وفيه تطبيق سنع"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صوت"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before sending: %@'s phone must be signed in to iCloud and have Sanaa installed."
           }
         }
       }
     },
-    "reward.video.add": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a video"
+    "link.send" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال الدعوة"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف فيديو"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send invitation"
           }
         }
       }
     },
-    "reward.video.limit": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One minute or less"
+    "link.step1" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط «إرسال الدعوة» تحت"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دقيقة أو أقل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap \"Send invitation\" below"
           }
         }
       }
     },
-    "reward.video.ready": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Video added"
+    "link.step2 %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر الرسائل، ثم رقم أو إيميل %@ المسجّل في iCloud"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انضاف الفيديو"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Messages, then %@'s iCloud phone number or email"
           }
         }
       }
     },
-    "reward.voice.play": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Play"
+    "link.step3 %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من جوال %@: افتح الرسالة واضغط الرابط"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تشغيل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On %@'s phone: open the message and tap the link"
           }
         }
       }
     },
-    "reward.voice.record": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record"
+    "link.step4" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح سنع ويتربط لحاله، وتطلع المهام والمكافآت"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sanaa opens and links by itself, then the tasks and rewards appear"
           }
         }
       }
     },
-    "reward.voice.recording": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recording…"
+    "link.you" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جاري التسجيل…"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You"
           }
         }
       }
     },
-    "reward.voice.rerecord": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record again"
+    "media.error.permission" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح لسنع يستخدم المايك من الإعدادات"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة التسجيل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow microphone access for Sanaa in Settings."
           }
         }
       }
     },
-    "reward.voice.stop": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stop"
+    "media.error.recording" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما اكتمل التسجيل، جرّب مرة ثانية"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إيقاف"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording didn't finish, try again."
           }
         }
       }
     },
-    "reward.voice.subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record a message in your voice"
+    "media.error.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما قدرنا نضيف الملف"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سجّل رسالة بصوتك لراشد"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't add the file"
           }
         }
       }
     },
-    "reward.voice.tap": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap to record"
+    "media.error.unreadable" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما قدرنا نفتح الملف"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط وسجّل"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file can't be opened."
           }
         }
       }
     },
-    "rewards.add": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add gift"
+    "media.error.videoTooLong" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفيديو لازم يكون دقيقة أو أقل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إضافة هدية"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video must be one minute or less."
           }
         }
       }
     },
-    "rewards.empty.message": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a voice message, a photo or a video."
+    "progress.label %lld %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلصت %1$lld من %2$lld مهام"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف رسالة صوتية أو صورة أو فيديو"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld tasks done"
           }
         }
       }
     },
-    "rewards.empty.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No gifts yet"
+    "reward.edit" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل المكافأة"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما فيه هدايا للحين"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit gift"
           }
         }
       }
     },
-    "rewards.footer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick one of them for each box you add to the routine."
+    "reward.name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تختار وحدة منها لكل صندوق تحطه في الروتين"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         }
       }
     },
-    "rewards.inBox": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inside the box"
+    "reward.name.count %lld %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "داخل الصندوق"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
           }
         }
       }
     },
-    "rewards.saved": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gift saved"
+    "reward.name.placeholder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثلًا: رسالة من أبوه"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انحفظت الهدية"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Message from dad"
           }
         }
       }
     },
-    "rewards.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rewards"
+    "reward.new" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقديم مكافأة"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المكافآت"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give a gift"
           }
         }
       }
     },
-    "routine.addBox": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add surprise box"
+    "reward.photo.add" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صورة"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إضافة صندوق مفاجأة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a photo"
           }
         }
       }
     },
-    "routine.box": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Surprise box"
+    "reward.photo.subtitle" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من الكاميرا أو الصور"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صندوق مفاجأة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the camera or photos"
           }
         }
       }
     },
-    "routine.boxAdded": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Surprise box added to the end of the routine"
+    "reward.type" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النوع"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انضاف صندوق آخر الروتين"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
           }
         }
       }
     },
-    "routine.boxAlert.message": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a task between the two boxes first."
+    "reward.type.photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورة"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف مهمة بين الصندوقين أول"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
           }
         }
       }
     },
-    "routine.boxAlert.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Two boxes in a row"
+    "reward.type.video" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فيديو"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما ينفع صندوقين ورا بعض"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video"
           }
         }
       }
     },
-    "routine.boxes %lld %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opened %1$lld of %2$lld boxes"
+    "reward.type.voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صوت"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فتح %1$lld من %2$lld صندوق"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice"
           }
         }
       }
     },
-    "routine.chooseGift": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose the box gift"
+    "reward.video.add" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف فيديو"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر هدية الصندوق"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a video"
           }
         }
       }
     },
-    "routine.done": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+    "reward.video.limit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دقيقة أو أقل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خلصت"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One minute or less"
           }
         }
       }
     },
-    "routine.empty.message": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start by adding tasks from the categories and arrange them by day."
+    "reward.video.ready" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انضاف الفيديو"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابدأ بإضافة مهام راشد من الأقسام ورتّبها حسب يومه"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video added"
           }
         }
       }
     },
-    "routine.empty.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No tasks for today"
+    "reward.voice.play" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما فيه مهام لليوم"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
           }
         }
       }
     },
-    "routine.link": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link phone"
+    "reward.voice.record" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ربط الجوال"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record"
           }
         }
       }
     },
-    "routine.linkPhone": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Link Rashid's phone"
+    "reward.voice.recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاري التسجيل…"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ربط جوال راشد"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording…"
           }
         }
       }
     },
-    "routine.noGifts.message": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add gifts from the Rewards tab first."
+    "reward.voice.rerecord" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التسجيل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف هدايا من تبويب المكافآت أول"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record again"
           }
         }
       }
     },
-    "routine.noGifts.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No gifts yet"
+    "reward.voice.stop" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ما فيه هدايا"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
           }
         }
       }
     },
-    "routine.progress %lld %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of %2$lld tasks"
+    "reward.voice.subtitle" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل رسالة بصوتك"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld من %2$lld مهام"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record a message in your voice"
           }
         }
       }
     },
-    "routine.progress.suffix %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "of %lld tasks"
+    "reward.voice.tap" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط وسجّل"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "من %lld مهام"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to record"
           }
         }
       }
     },
-    "routine.setup": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set up routine"
+    "rewards.add" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة هدية"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعداد الروتين"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add gift"
           }
         }
       }
     },
-    "routine.specificDays": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Specific days"
+    "rewards.empty.message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف رسالة صوتية أو صورة أو فيديو"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أيام محددة"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a voice message, a photo or a video."
           }
         }
       }
     },
-    "routine.specificDays.footer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shown to Rashid on their days only"
+    "rewards.empty.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه هدايا للحين"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تطلع لراشد في أيامها بس"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No gifts yet"
           }
         }
       }
     },
-    "routine.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rashid's routine"
+    "rewards.footer" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تختار وحدة منها لكل صندوق تحطه في الروتين"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "روتين راشد"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick one of them for each box you add to the routine."
           }
         }
       }
     },
-    "routine.today": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today's tasks"
+    "rewards.inBox" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داخل الصندوق"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مهام اليوم"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inside the box"
           }
         }
       }
     },
-    "routine.todayOnly": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today only"
+    "rewards.saved" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انحفظت الهدية"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اليوم فقط"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gift saved"
           }
         }
       }
+    },
+    "rewards.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المكافآت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rewards"
+          }
+        }
+      }
+    },
+    "role.caregiver" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقدم الرعاية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caregiver"
+          }
+        }
+      }
+    },
+    "role.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مين بيستخدم هالجوال؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who uses this phone?"
+          }
+        }
+      }
+    },
+    "role.youth" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صاحب الرحلة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journey owner"
+          }
+        }
+      }
+    },
+    "routine.addBox" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة صندوق مفاجأة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add surprise box"
+          }
+        }
+      }
+    },
+    "routine.box" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صندوق مفاجأة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surprise box"
+          }
+        }
+      }
+    },
+    "routine.boxAdded" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انضاف صندوق آخر الروتين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surprise box added to the end of the routine"
+          }
+        }
+      }
+    },
+    "routine.boxAlert.message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف مهمة بين الصندوقين أول"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a task between the two boxes first."
+          }
+        }
+      }
+    },
+    "routine.boxAlert.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما ينفع صندوقين ورا بعض"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two boxes in a row"
+          }
+        }
+      }
+    },
+    "routine.boxes %lld %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح %1$lld من %2$lld صندوق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opened %1$lld of %2$lld boxes"
+          }
+        }
+      }
+    },
+    "routine.chooseGift" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر هدية الصندوق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the box gift"
+          }
+        }
+      }
+    },
+    "routine.done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلصت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "routine.empty.message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ بإضافة المهام من الأقسام ورتّبها حسب يومه"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start by adding tasks from the categories and arrange them by day."
+          }
+        }
+      }
+    },
+    "routine.empty.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه مهام لليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tasks for today"
+          }
+        }
+      }
+    },
+    "routine.link" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربط الجوال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link phone"
+          }
+        }
+      }
+    },
+    "routine.linkPhone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربط جوال صاحب الرحلة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link Rashid's phone"
+          }
+        }
+      }
+    },
+    "routine.noGifts.message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف هدايا من تبويب المكافآت أول"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add gifts from the Rewards tab first."
+          }
+        }
+      }
+    },
+    "routine.noGifts.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما فيه هدايا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No gifts yet"
+          }
+        }
+      }
+    },
+    "routine.progress %lld %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld من %2$lld مهام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld tasks"
+          }
+        }
+      }
+    },
+    "routine.progress.suffix %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من %lld مهام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "of %lld tasks"
+          }
+        }
+      }
+    },
+    "routine.setup" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعداد الروتين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up routine"
+          }
+        }
+      }
+    },
+    "routine.specificDays" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيام محددة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specific days"
+          }
+        }
+      }
+    },
+    "routine.specificDays.footer" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطلع في أيامها بس"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shown to Rashid on their days only"
+          }
+        }
+      }
+    },
+    "routine.title %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روتين %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@'s routine"
+          }
+        }
+      }
+    },
+    "routine.today" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مهام اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's tasks"
+          }
+        }
+      }
+    },
+    "routine.todayOnly" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم فقط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today only"
+          }
+        }
+      }
+    },
+    "tab.rewards" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المكافآت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rewards"
+          }
+        }
+      }
+    },
+    "tab.routine" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الروتين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routine"
+          }
+        }
+      }
+    },
+    "tab.tasks" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المهام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasks"
+          }
+        }
+      }
+    },
+    "أحسنت! خلصت مهام اليوم" : {
+
+    },
+    "أضف صورة" : {
+
+    },
+    "أضف صورة أو فيديو" : {
+
+    },
+    "إغلاق" : {
+
+    },
+    "الاسم" : {
+
+    },
+    "الاسم والصورة لازم، عشان %@ يعرف %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "الاسم والصورة لازم، عشان %1$@ يعرف %2$@"
+          }
+        }
+      }
+    },
+    "التالي" : {
+
+    },
+    "الصورة غير متوفرة" : {
+
+    },
+    "المهمة %@ من %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "المهمة %1$@ من %2$@"
+          }
+        }
+      }
+    },
+    "تحتاج مرافق" : {
+
+    },
+    "تنحذف لحالها بعد اليوم" : {
+
+    },
+    "حسنًا" : {
+
+    },
+    "حفظ" : {
+
+    },
+    "خلصت" : {
+
+    },
+    "رجوع" : {
+
+    },
+    "سنع" : {
+
+    },
+    "قسم جديد" : {
+
+    },
+    "كم مرة؟" : {
+
+    },
+    "لا توجد مهام اليوم" : {
+
+    },
+    "ما وصلت الدعوة للحين" : {
+
+    },
+    "مثلًا: يسقي الزرع" : {
+
+    },
+    "مهام خاصة" : {
+
+    },
+    "مهمة جديدة" : {
+
+    },
+    "مين انت ؟" : {
+
+    },
+    "وش اسم صاحب الرحلة؟" : {
+
+    },
+    "وصلتني الدعوة" : {
+
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

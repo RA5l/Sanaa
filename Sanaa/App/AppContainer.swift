@@ -5,27 +5,29 @@
 //  Created by Shatha on 12/22/26.
 //
 
-//
-//  AppContainer.swift
-//  Sanaa
-//
-//  Created by Shatha on 12/22/26.
-//
-
 import Foundation
 import Observation
 
 @Observable
+@MainActor
 final class AppContainer {
+    let store: DataStore
+    let media: MediaService
+    let speech: SpeechService
+    let routine: RoutineViewModel
+    let rewards: RewardsViewModel
 
-    // MARK: - Services
+    init(store: DataStore) {
+        let media = AppMediaService()
+        self.store = store
+        self.media = media
+        speech = SpeechService()
+        routine = RoutineViewModel(store: store)
+        rewards = RewardsViewModel(store: store, media: media)
+    }
 
-    let speechService: SpeechService
-
-    // MARK: - Initialization
-
-    init() {
-        speechService = SpeechService()
+    func giftViewModel(for box: RoutineItem) -> GiftViewModel {
+        let name = UserDefaults.standard.string(forKey: "learnerName") ?? ""
+        return GiftViewModel(box: box, store: store, media: media, speech: speech, youthName: name)
     }
 }
-//ملف AppContainer.swift وظيفته تجميع الخدمات وربطها، مو تنفيذ وظائفها نفسها. والخدمات الثانية مثل MediaService وCloudSyncService

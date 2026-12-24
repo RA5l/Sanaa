@@ -37,7 +37,7 @@ final class CloudShareService {
         if let share = try await existingShare() { return share }
 
         let share = CKShare(recordZoneID: zoneID)
-        share[CKShare.SystemFieldKey.title] = "سنع"
+        share[CKShare.SystemFieldKey.title] = String(localized: "app.name")
         share.publicPermission = .none   // only invited people
 
         let result = try await database.modifyRecords(saving: [share], deleting: [])

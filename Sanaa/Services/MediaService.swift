@@ -10,10 +10,13 @@ enum MediaError: Error {
 
 @MainActor
 protocol MediaService {
+    var isPlaying: Bool { get }
+    var playbackProgress: Double { get }
     func startRecording() async throws
     func stopRecording() -> Data?
     func playAudio(_ data: Data) throws
     func stopAudio()
+    func waveform(of data: Data, bars: Int) -> [Float]
     func compressImage(_ data: Data) -> Data?
     func prepareVideo(_ data: Data) async throws -> Data
 }
@@ -28,6 +31,15 @@ final class AppMediaService: MediaService {
 
     private var recordingURL: URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("recording.m4a")
+    }
+
+    var isPlaying: Bool {
+        player?.isPlaying ?? false
+    }
+
+    var playbackProgress: Double {
+        guard let player, player.duration > 0 else { return 0 }
+        return player.currentTime / player.duration
     }
 
     func startRecording() async throws {
@@ -71,6 +83,33 @@ final class AppMediaService: MediaService {
         player = nil
     }
 
+    func waveform(of data: Data, bars: Int) -> [Float] {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString)
+            .appendingPathExtension("m4a")
+        guard bars > 0, (try? data.write(to: url)) != nil else { return [] }
+        defer { try? FileManager.default.removeItem(at: url) }
+        guard
+            let file = try? AVAudioFile(forReading: url),
+            let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+            (try? file.read(into: buffer)) != nil,
+            let samples = buffer.floatChannelData?[0]
+        else { return [] }
+        let count = Int(buffer.frameLength)
+        guard count > 0 else { return [] }
+        let chunk = max(count / bars, 1)
+        let levels: [Float] = stride(from: 0, to: count, by: chunk).prefix(bars).map { start in
+            let end = min(start + chunk, count)
+            var sum: Float = 0
+            for index in start..<end {
+                sum += samples[index] * samples[index]
+            }
+            return (sum / Float(end - start)).squareRoot()
+        }
+        guard let peak = levels.max(), peak > 0 else { return levels }
+        return levels.map { $0 / peak }
+    }
+
     func compressImage(_ data: Data) -> Data? {
         guard let image = UIImage(data: data) else { return nil }
         let longest = max(image.size.width, image.size.height)
@@ -99,10 +138,15 @@ final class AppMediaService: MediaService {
 #if DEBUG
 @MainActor
 final class PreviewMediaService: MediaService {
+    var isPlaying: Bool { false }
+    var playbackProgress: Double { 0.4 }
     func startRecording() async throws {}
     func stopRecording() -> Data? { Data([0]) }
     func playAudio(_ data: Data) throws {}
     func stopAudio() {}
+    func waveform(of data: Data, bars: Int) -> [Float] {
+        (0..<bars).map { Float(abs(sin(Double($0) * 0.7))) * 0.8 + 0.2 }
+    }
     func compressImage(_ data: Data) -> Data? { data }
     func prepareVideo(_ data: Data) async throws -> Data { data }
 }

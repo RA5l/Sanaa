@@ -15,6 +15,7 @@ private let beige = Color(.displayP3, red: 236/255, green: 229/255, blue: 216/25
 
 /// Splash, then "مين انت؟", then the right home page.
 struct OnboardingView: View {
+    let container: AppContainer
     @AppStorage("userRole") private var role = ""
     @AppStorage("learnerName") private var learnerName = ""
     @State private var nameDraft = ""
@@ -32,7 +33,7 @@ struct OnboardingView: View {
                     .zIndex(1)      // fades out on top of the next page
             } else if role == "learner" {
                 if isLinked {
-                    TempLearnerView()          // team: put the real learner page here
+                    TodayView(container: container)
                 } else {
                     WaitingInviteView { role = "" }.transition(.opacity)
                 }
@@ -40,7 +41,7 @@ struct OnboardingView: View {
                 if learnerName.isEmpty {
                     nameEntry.transition(.opacity)
                 } else {
-                    TempCaregiverView(learnerName: learnerName) { role = "" }   // team: routine page
+                    CaregiverTabView(container: container, learnerName: learnerName)
                         // Opens by itself one time only, for a new user.
                         .onAppear {
                             if !didOfferLink {
@@ -62,7 +63,7 @@ struct OnboardingView: View {
         .animation(.easeInOut(duration: 0.35), value: role)
         .animation(.easeInOut(duration: 0.35), value: learnerName)
         .animation(.easeInOut(duration: 0.35), value: isLinked)
-        .modelContainer(DataStore.shared.container)
+        .modelContainer(container.store.container)
         .environment(\.layoutDirection, .rightToLeft)
         .environment(\.locale, Locale(identifier: "ar_SA"))
         .preferredColorScheme(.light)
@@ -137,82 +138,6 @@ struct OnboardingView: View {
     }
 }
 
-// MARK: - Temporary pages, only to test your part
-
-private struct TempCaregiverView: View {
-    let learnerName: String
-    let onBack: () -> Void      // goes back to "مين انت؟"
-    @Query(sort: \RoutineItem.order) private var items: [RoutineItem]
-    @Query private var completions: [Completion]
-    @State private var showTask = false
-    @State private var showLink = false
-
-    var body: some View {
-        List {
-            Button("مهمة جديدة") { showTask = true }
-            Button("ربط جوال \(learnerName)") { showLink = true }
-            ForEach(items.filter { !$0.isRemoved }) { item in
-                let done = completions.contains {
-                    $0.id == Completion.makeID(itemID: item.id, date: Date())
-                }
-                Text(done ? "✓ \(item.title)" : item.title)
-            }
-        }
-        .refreshable { await CloudSyncService.shared.sync() }
-        .safeAreaInset(edge: .top) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.backward")
-                    .font(.title3.bold())
-                    .foregroundStyle(navy)
-                    .frame(width: 44, height: 44)
-                    .background(Color(.systemGray6), in: Circle())
-            }
-            .accessibilityLabel("رجوع")
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-        }
-        .sheet(isPresented: $showTask) {
-            CustomTaskSheet(learnerName: learnerName) { title, photo, video in
-                DataStore.shared.addTask(title: title, photo: photo, video: video)
-            }
-        }
-        .sheet(isPresented: $showLink) { LinkSheet(learnerName: learnerName) }
-    }
-}
-
-private struct TempLearnerView: View {
-    @Query(sort: \RoutineItem.order) private var items: [RoutineItem]
-    @Query private var completions: [Completion]
-
-    private var remaining: [RoutineItem] {
-        items.filter { item in
-            !item.isRemoved && !completions.contains {
-                $0.id == Completion.makeID(itemID: item.id, date: Date())
-            }
-        }
-    }
-
-    var body: some View {
-        List {
-            if items.isEmpty { Text("ما فيه مهام اليوم") }
-            ForEach(remaining) { item in
-                VStack {
-                    if let video = item.video {
-                        TaskVideoView(data: video)
-                    }
-                    HStack {
-                        Text(item.title)
-                        Spacer()
-                        Button("خلصت ✓") { DataStore.shared.markDone(item) }
-                            .buttonStyle(.borderless)   // only the button reacts
-                    }
-                }
-            }
-        }
-        .refreshable { await CloudSyncService.shared.sync() }
-    }
-}
-
 #Preview {
-    OnboardingView()
+    OnboardingView(container: AppContainer(store: DataStore(inMemory: true)))
 }

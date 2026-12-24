@@ -6,6 +6,7 @@ struct RoutineView: View {
     @State private var editMode: EditMode = .inactive
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
+    @AppStorage("learnerName") private var learnerName = ""
     let onSetup: () -> Void
     let onLink: () -> Void
 
@@ -19,7 +20,7 @@ struct RoutineView: View {
         @Bindable var viewModel = viewModel
         NavigationStack {
             content
-                .navigationTitle("routine.title")
+                .navigationTitle(Text("routine.title \(learnerName)"))
                 .toolbar { toolbar }
                 .tint(.ink)
                 .environment(\.editMode, $editMode)
@@ -155,14 +156,14 @@ struct RoutineView: View {
         return HStack(spacing: 10) {
             Image(systemName: isBox ? "gift" : "circle.fill")
                 .font(isBox ? .body : .system(size: 9))
-                .foregroundStyle(isBox ? Color.gift : Color.category(viewModel.categoryID(for: item)))
+                .foregroundStyle(isBox ? Color.gift : Color.category(item.categoryName))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Group {
                     if isBox {
                         Text("routine.box")
                     } else {
-                        Text(verbatim: viewModel.taskName(for: item))
+                        Text(verbatim: item.title)
                     }
                 }
                 .strikethrough(done)
@@ -306,12 +307,12 @@ struct RoutineView: View {
 
 #Preview("Routine") {
     let _ = Theme.applyAppearance()
-    RoutineView(viewModel: RoutineViewModel(store: PreviewDataStore()), onSetup: {}, onLink: {})
+    RoutineView(viewModel: RoutineViewModel(store: DemoData.caregiver()), onSetup: {}, onLink: {})
         .arabicPreview()
 }
 
 #Preview("Empty") {
     let _ = Theme.applyAppearance()
-    RoutineView(viewModel: RoutineViewModel(store: PreviewDataStore(empty: true)), onSetup: {}, onLink: {})
+    RoutineView(viewModel: RoutineViewModel(store: DemoData.caregiver(empty: true)), onSetup: {}, onLink: {})
         .arabicPreview()
 }

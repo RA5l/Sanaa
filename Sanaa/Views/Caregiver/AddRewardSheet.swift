@@ -250,6 +250,6 @@ struct AddRewardSheet: View {
 }
 
 #Preview {
-    AddRewardSheet(viewModel: RewardsViewModel(store: PreviewDataStore(), media: PreviewMediaService()))
+    AddRewardSheet(viewModel: RewardsViewModel(store: DemoData.caregiver(), media: PreviewMediaService()))
         .arabicPreview()
 }

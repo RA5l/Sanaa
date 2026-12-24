@@ -5,59 +5,81 @@
 //  Created by Shatha on 12/22/26.
 //
 
-
 import Foundation
 import Observation
 
 @Observable
+@MainActor
 final class GiftViewModel {
+    static let waveformBars = 40
 
-    // MARK: - Gift State
+    private let box: RoutineItem
+    private let store: DataStore
+    private let media: MediaService
+    private let speech: SpeechService
+    let youthName: String
 
-    var isGiftOpened = false
-    var isLoading = false
-    var errorMessage: String?
+    private(set) var reward: Reward?
+    private(set) var waveform: [Float] = []
+    private(set) var isOpened = false
+    private var isFinished = false
 
-    // MARK: - Reward Type
-
-    enum RewardType {
-        case voice
-        case photo
-        case video
+    init(box: RoutineItem, store: DataStore, media: MediaService, speech: SpeechService, youthName: String) {
+        self.box = box
+        self.store = store
+        self.media = media
+        self.speech = speech
+        self.youthName = youthName
     }
 
-    var selectedRewardType: RewardType?
-
-    // MARK: - Open Gift
-
-    func openGift() {
-
-        guard !isLoading else { return }
-
-        isLoading = true
-        errorMessage = nil
-
-        // TODO: Select a random reward using RewardPicker.
-        // TODO: Get the selected reward type from Reward.
-        // TODO: Save the gift opening using BoxOpening.
-        // TODO: Display the reward using MediaService.
-        // TODO: Notify the caregiver.
-
-        // Temporary transition for UI testing.
-        // Replace this with the actual selected reward type.
-        selectedRewardType = .voice
-        isGiftOpened = true
-
-        isLoading = false
+    var greeting: LocalizedStringResource {
+        youthName.isEmpty ? "gift.bravo" : "gift.bravo.name \(youthName)"
     }
 
-    // MARK: - Reset Gift
+    var isPlaying: Bool { media.isPlaying }
 
-    func resetGift() {
+    var progress: Double { media.playbackProgress }
 
-        isGiftOpened = false
-        isLoading = false
-        errorMessage = nil
-        selectedRewardType = nil
+    func greet() {
+        speech.speak(String(localized: greeting))
+    }
+
+    func open() {
+        guard !isOpened else { return }
+        speech.stop()
+        reward = store.rewards().first { $0.id == box.rewardID }
+        isOpened = true
+        guard reward?.kind == .voice, let data = reward?.media else { return }
+        waveform = media.waveform(of: data, bars: Self.waveformBars)
+        try? media.playAudio(data)
+    }
+
+    func togglePlay() {
+        if media.isPlaying {
+            media.stopAudio()
+        } else if let data = reward?.media {
+            try? media.playAudio(data)
+        }
+    }
+
+    func finish() {
+        stop()
+        guard !isFinished else { return }
+        isFinished = true
+        store.markDone(box, rewardID: reward?.id)
+    }
+
+    func stop() {
+        media.stopAudio()
+        speech.stop()
+    }
+
+    func videoURL() -> URL? {
+        guard let reward, let data = reward.media else { return nil }
+        let url = URL.temporaryDirectory.appending(path: "\(reward.id).mov")
+        if !FileManager.default.fileExists(atPath: url.path()) {
+            guard (try? data.write(to: url)) != nil else { return nil }
+        }
+        return url
     }
 }

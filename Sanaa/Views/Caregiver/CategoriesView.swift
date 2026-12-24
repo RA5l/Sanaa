@@ -49,8 +49,8 @@ struct CategoriesView: View {
             .sheet(isPresented: $configuring, onDismiss: { model.queue = [] }) {
                 if let title = model.queue.first, let category = model.category {
                     AddTaskSheet(title: title, category: category, image: model.image(for: title),
-                                 video: model.video(for: title)) {
-                        model.saveCurrent(in: store)
+                                 video: model.video(for: title)) { repeatRule in
+                        model.saveCurrent(in: store, repeatRule: repeatRule)
                         if model.queue.isEmpty { configuring = false }
                     }
                     .id(title)

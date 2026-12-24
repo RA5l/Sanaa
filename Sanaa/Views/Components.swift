@@ -13,6 +13,7 @@ struct PrimaryButton: View {
         Button(action: action) {
             Text(titleKey)
                 .font(.appButton)
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
@@ -90,6 +91,27 @@ struct ProgressDots: View {
     }
 }
 
+struct AudioWaveform: View {
+    let levels: [Float]
+    var progress: Double = 0
+    var height: CGFloat = 32
+
+    var body: some View {
+        HStack(spacing: 3) {
+            ForEach(levels.indices, id: \.self) { index in
+                let isPlayed = Double(index) / Double(levels.count) < progress
+                Capsule()
+                    .fill(isPlayed ? Color.ink : Color.ink.opacity(0.25))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: max(4, CGFloat(levels[index]) * height))
+            }
+        }
+        .frame(height: height)
+        .animation(.linear(duration: 0.1), value: progress)
+        .accessibilityHidden(true)
+    }
+}
+
 #Preview {
     VStack(spacing: 24) {
         PrimaryButton("routine.setup") {}
@@ -103,6 +125,7 @@ struct ProgressDots: View {
         )
         SpeakerButton {}
         ProgressDots(total: 4, done: 2)
+        AudioWaveform(levels: (0..<40).map { Float(abs(sin(Double($0) * 0.7))) * 0.8 + 0.2 }, progress: 0.4)
     }
     .padding()
     .arabicPreview()

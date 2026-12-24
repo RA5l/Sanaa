@@ -121,12 +121,12 @@ extension RewardKind {
 
 #Preview("Rewards") {
     let _ = Theme.applyAppearance()
-    RewardsView(viewModel: RewardsViewModel(store: PreviewDataStore(), media: PreviewMediaService()))
+    RewardsView(viewModel: RewardsViewModel(store: DemoData.caregiver(), media: PreviewMediaService()))
         .arabicPreview()
 }
 
 #Preview("Empty") {
     let _ = Theme.applyAppearance()
-    RewardsView(viewModel: RewardsViewModel(store: PreviewDataStore(empty: true), media: PreviewMediaService()))
+    RewardsView(viewModel: RewardsViewModel(store: DemoData.caregiver(empty: true), media: PreviewMediaService()))
         .arabicPreview()
 }

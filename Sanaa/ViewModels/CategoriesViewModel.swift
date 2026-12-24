@@ -68,13 +68,13 @@ final class CategoriesViewModel {
         return customVideos[category]?[title]
     }
 
-    func saveCurrent(in store: DataStore) {
+    func saveCurrent(in store: DataStore, repeatRule: RepeatRule) {
         guard let category, let title = queue.first,
               let photo = customPhotos[category]?[title] ?? image(for: title)?.pngData() else {
             error = "تعذر تحميل صورة المهمة"
             return
         }
-        store.addTask(title: title, photo: photo, video: video(for: title), categoryName: category)
+        store.addTask(title: title, photo: photo, video: video(for: title), categoryName: category, repeatRule: repeatRule)
         selection.removeAll { $0 == title }
         queue.removeFirst()
     }

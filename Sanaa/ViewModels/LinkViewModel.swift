@@ -42,13 +42,13 @@ final class LinkViewModel {
         defer { isLoading = false }
         do {
             guard try await container.accountStatus() == .available else {
-                errorMessage = "سجّل دخولك في iCloud من الإعدادات"
+                errorMessage = "link.error.icloud"
                 return
             }
             shareItem = ShareItem(share: try await service.fetchOrCreateShare())
         } catch {
             print("Creating the share failed: \(error)")
-            errorMessage = "ما قدرنا نجهز الدعوة، تأكد من الإنترنت وحاول مرة ثانية"
+            errorMessage = "link.error.network"
         }
     }
 }

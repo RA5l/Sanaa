@@ -9,14 +9,16 @@ import SwiftUI
 
 @main
 struct SanaaApp: App {
+    @UIApplicationDelegateAdaptor(SanaaAppDelegate.self) private var appDelegate
+    @State private var container = AppContainer(store: .shared)
 
-    
-    @State private var appContainer = AppContainer()
+    init() {
+        Theme.applyAppearance()
+    }
 
     var body: some Scene {
         WindowGroup {
-            GiftView(userName: "راشد")
-                .environment(appContainer)
-        }
+            OnboardingView(container: container)
         }
     }
+}

@@ -45,7 +45,7 @@ final class RewardsViewModel {
     }
 
     func delete(at offsets: IndexSet) {
-        offsets.map { rewards[$0] }.forEach { store.delete($0) }
+        offsets.map { rewards[$0] }.forEach { store.removeReward($0) }
         load()
     }
 
@@ -125,7 +125,7 @@ final class RewardsViewModel {
         guard canSave, let draftMedia else { return }
         media.stopAudio()
         if let editingReward {
-            store.update(editingReward, kind: draftKind, name: trimmedName, media: draftMedia)
+            store.updateReward(editingReward, kind: draftKind, name: trimmedName, media: draftMedia)
         } else {
             store.addReward(kind: draftKind, name: trimmedName, media: draftMedia)
         }

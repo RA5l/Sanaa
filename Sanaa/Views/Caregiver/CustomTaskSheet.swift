@@ -154,17 +154,17 @@ final class CustomTaskViewModel {
         do {
             if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
                 guard let movie = try await item.loadTransferable(type: PickedVideo.self) else {
-                    throw MediaError.unreadable
+                    throw TaskMediaError.unreadable
                 }
                 media = try await MediaProcessor.video(at: movie.url)
             } else {
                 guard let data = try await item.loadTransferable(type: Data.self) else {
-                    throw MediaError.unreadable
+                    throw TaskMediaError.unreadable
                 }
                 media = try MediaProcessor.photo(from: data)
             }
         } catch {
-            errorMessage = (error as? MediaError ?? .unreadable).errorDescription
+            errorMessage = (error as? TaskMediaError ?? .unreadable).errorDescription
         }
     }
 }
@@ -177,7 +177,7 @@ struct ProcessedMedia {
     let video: Data?
 }
 
-enum MediaError: LocalizedError {
+enum TaskMediaError: LocalizedError {
     case videoTooLong, unreadable
 
     var errorDescription: String? {
@@ -194,11 +194,11 @@ enum MediaProcessor {
     private static let maxSide: CGFloat = 1024
 
     static func photo(from data: Data) throws -> ProcessedMedia {
-        guard let image = UIImage(data: data) else { throw MediaError.unreadable }
+        guard let image = UIImage(data: data) else { throw TaskMediaError.unreadable }
         let ratio = min(1, maxSide / max(image.size.width, image.size.height))
         let size = CGSize(width: image.size.width * ratio, height: image.size.height * ratio)
         guard let small = image.preparingThumbnail(of: size)?.jpegData(compressionQuality: 0.8) else {
-            throw MediaError.unreadable
+            throw TaskMediaError.unreadable
         }
         return ProcessedMedia(picture: small, video: nil)
     }
@@ -213,10 +213,10 @@ enum MediaProcessor {
 
         let asset = AVURLAsset(url: url)
         let seconds = try await asset.load(.duration).seconds
-        guard seconds <= maxVideoSeconds + 0.5 else { throw MediaError.videoTooLong }
+        guard seconds <= maxVideoSeconds + 0.5 else { throw TaskMediaError.videoTooLong }
 
         guard let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset960x540) else {
-            throw MediaError.unreadable
+            throw TaskMediaError.unreadable
         }
         try await export.export(to: output, as: .mp4)
 
@@ -225,7 +225,7 @@ enum MediaProcessor {
         generator.maximumSize = CGSize(width: maxSide, height: maxSide)
         let frame = try await generator.image(at: .zero).image
         guard let picture = UIImage(cgImage: frame).jpegData(compressionQuality: 0.8) else {
-            throw MediaError.unreadable
+            throw TaskMediaError.unreadable
         }
         return ProcessedMedia(picture: picture, video: try Data(contentsOf: output))
     }

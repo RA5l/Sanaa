@@ -1,4 +1,4 @@
-//
+
 //  AnimatedSplashView.swift
 //  Sanaa
 //

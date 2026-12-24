@@ -4,36 +4,30 @@
 //
 //  Created by Shatha on 12/22/26.
 //
-//
-
 
 import AVFoundation
+import UIKit
 
-final class SpeechService: NSObject {
-
+@MainActor
+final class SpeechService {
     private let synthesizer = AVSpeechSynthesizer()
 
-    // MARK: - Speak
-
     func speak(_ text: String) {
-
-        let cleanText = text.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        guard !cleanText.isEmpty else { return }
-
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        guard !UIAccessibility.isVoiceOverRunning else {
+            UIAccessibility.post(notification: .announcement, argument: text)
+            return
+        }
         synthesizer.stopSpeaking(at: .immediate)
-
-        let utterance = AVSpeechUtterance(string: cleanText)
-
-        utterance.voice = AVSpeechSynthesisVoice(language: "ar-SA")
-        utterance.rate = 0.45
-
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: Bundle.main.preferredLocalizations.first)
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
+        utterance.prefersAssistiveTechnologySettings = true
         synthesizer.speak(utterance)
     }
 
-    // MARK: - Stop
-
-    func stopSpeaking() {
+    func stop() {
         synthesizer.stopSpeaking(at: .immediate)
     }
 }

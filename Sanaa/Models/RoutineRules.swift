@@ -7,48 +7,43 @@
 
 import Foundation
 
-enum Repeat: Codable, Hashable {
-
-    case daily
-    case specificDays(Set<Int>)
-    case todayOnly(String)
-
-    // MARK: - Check Repetition
-
+extension RepeatRule {
     func applies(to date: Date, calendar: Calendar = .current) -> Bool {
-
         switch self {
-
         case .daily:
-            return true
-
+            true
         case .specificDays(let days):
-            // Calendar: Sunday = 1, Saturday = 7
-            let weekday = calendar.component(.weekday, from: date)
-            return days.contains(weekday)
-
+            days.contains(calendar.component(.weekday, from: date))
         case .todayOnly(let dayKey):
-            return dayKey == Self.dayKey(for: date, calendar: calendar)
+            dayKey == RoutineRules.dayKey(for: date, calendar: calendar)
         }
     }
+}
 
-    // MARK: - Day Key
+enum RoutineRules {
+    static func dayKey(for date: Date, calendar: Calendar = .current) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
 
-    static func dayKey(
-        for date: Date,
-        calendar: Calendar = .current
-    ) -> String {
+    static func todayItems(from items: [RoutineItem], on date: Date) -> [RoutineItem] {
+        items
+            .filter { !$0.isRemoved && $0.repeatRule.applies(to: date) }
+            .sorted { $0.order < $1.order }
+    }
 
-        let components = calendar.dateComponents(
-            [.year, .month, .day],
-            from: date
-        )
+    static func progress(of items: [RoutineItem], completions: [Completion]) -> (done: Int, total: Int) {
+        let tasks = items.filter { $0.kind == .task }
+        let done = tasks.filter { task in completions.contains { $0.itemID == task.id } }.count
+        return (done, tasks.count)
+    }
 
-        return String(
-            format: "%04d-%02d-%02d",
-            components.year ?? 0,
-            components.month ?? 0,
-            components.day ?? 0
-        )
+    static func canAddBox(to items: [RoutineItem]) -> Bool {
+        items.last?.kind != .box
+    }
+
+    static func canMove(to index: Int, in items: [RoutineItem], completions: [Completion]) -> Bool {
+        let doneCount = items.prefix { item in completions.contains { $0.itemID == item.id } }.count
+        return index >= doneCount
     }
 }

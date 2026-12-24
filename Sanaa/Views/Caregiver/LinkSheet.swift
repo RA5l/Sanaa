@@ -15,53 +15,61 @@ private let yellow = Color(.displayP3, red: 245/255, green: 195/255, blue: 68/25
 private let gold = Color(red: 166/255, green: 138/255, blue: 93/255)
 
 struct LinkSheet: View {
-    var learnerName = "راشد"
+    var learnerName = ""
 
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel = LinkViewModel()
 
     var body: some View {
+        NavigationStack {
+            content
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("common.close", systemImage: "xmark", role: .cancel) { dismiss() }
+                    }
+                }
+        }
+        .tint(navy)
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(spacing: 24) {
-                Button { dismiss() } label: {
-                    Image(systemName: "chevron.backward")
-                        .font(.title3.bold())
-                        .frame(width: 44, height: 44)
-                        .background(.white, in: Circle())
-                        .shadow(color: .black.opacity(0.1), radius: 8)
-                }
-                .accessibilityLabel("رجوع")
-                .frame(maxWidth: .infinity, alignment: .leading)
-
                 HStack(spacing: 40) {
-                    phone("أنت")
+                    phone("link.you")
                     Image(systemName: "link")
                         .font(.system(size: 64))
                         .foregroundStyle(gold)
                         .accessibilityHidden(true)
-                    phone("المتعلم")
+                    phone("link.learner")
                 }
 
-                Text("اربط حساب \(learnerName) لتتمكن من إرسال المهام و المكافآت إليه.")
+                Text("link.intro \(learnerName)")
                     .font(.appCallout)
                     .multilineTextAlignment(.center)
 
-                Text("قبل ماترسل : جوال المتعلم لازم يكون مسجل بحساب iCloud")
+                Text("link.requirement \(learnerName)")
                     .font(.readex(15))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
                     .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 16))
 
-                Text("الربط مرة وحدة بس")
+                Text("link.once")
                     .font(.readex(20, .bold))
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 VStack(spacing: 16) {
-                    step("1", "أرسل الرابط لجوال المتعلم")
-                    step("2", "اضغط الرابط من جواله و اقبل الدعوة")
-                    step("3", "تظهر مهماته و مكافآته تلقائيًا")
+                    step(1, "link.step1")
+                    step(2, "link.step2 \(learnerName)")
+                    step(3, "link.step3 \(learnerName)")
+                    step(4, "link.step4")
                 }
+
+                Text("link.copyWarning")
+                    .font(.readex(13))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .foregroundStyle(navy)
             .padding(.horizontal, 24)
@@ -76,13 +84,13 @@ struct LinkSheet: View {
         }) { item in
             CloudSharingView(share: item.share, container: viewModel.container)
         }
-        .alert("تنبيه", isPresented: Binding(
+        .alert("link.alert.title", isPresented: Binding(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { viewModel.errorMessage = nil } }
         )) {
-            Button("حسنًا") {}
+            Button("common.ok") {}
         } message: {
-            Text(viewModel.errorMessage ?? "")
+            Text(LocalizedStringKey(viewModel.errorMessage ?? ""))
         }
     }
 
@@ -91,7 +99,7 @@ struct LinkSheet: View {
             Button {
                 Task { await viewModel.sendInvitation() }
             } label: {
-                Text(viewModel.isLinked ? "تم الربط ✓" : "إرسال الدعوة")
+                Text(LocalizedStringKey(viewModel.isLinked ? "link.linked" : "link.send"))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .background(navy, in: Capsule())
@@ -99,7 +107,7 @@ struct LinkSheet: View {
             .disabled(viewModel.isLoading || viewModel.isLinked)
 
             Button { dismiss() } label: {
-                Text("الربط لاحقًا")
+                Text("link.later")
                     .foregroundStyle(navy)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .overlay(Capsule().stroke(.gray.opacity(0.5)))
@@ -112,29 +120,34 @@ struct LinkSheet: View {
         .background(Color.white)
     }
 
-    private func phone(_ title: String) -> some View {
+    private func phone(_ title: LocalizedStringKey) -> some View {
         VStack(spacing: 8) {
             Image(systemName: "checkmark")
                 .font(.body.bold())
                 .frame(width: 32, height: 32)
                 .background(yellow, in: Circle())
-            Text(title).font(.appBody)
+            Text(title)
+                .font(.readex(13))
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.8)
         }
-        .frame(width: 72, height: 128)
+        .padding(.horizontal, 4)
+        .frame(width: 80, height: 128)
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(.black, lineWidth: 2))
     }
 
-    private func step(_ number: String, _ text: String) -> some View {
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(spacing: 8) {
-            Text(number)
+            Text(number, format: .number)
                 .font(.readex(15))
                 .frame(width: 32, height: 32)
                 .background(yellow, in: Circle())
             Text(text)
                 .font(.readex(15))
                 .padding(.horizontal, 16)
+                .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .overlay(Capsule().stroke(.gray.opacity(0.5)))
+                .overlay(RoundedRectangle(cornerRadius: 22).stroke(.gray.opacity(0.5)))
         }
     }
 }
@@ -156,7 +169,7 @@ private struct CloudSharingView: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UICloudSharingController, context: Context) {}
 
     final class Coordinator: NSObject, UICloudSharingControllerDelegate {
-        func itemTitle(for csc: UICloudSharingController) -> String? { "سنع" }
+        func itemTitle(for csc: UICloudSharingController) -> String? { String(localized: "app.name") }
 
         func cloudSharingController(_ csc: UICloudSharingController,
                                     failedToSaveShareWithError error: Error) {
