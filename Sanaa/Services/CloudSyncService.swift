@@ -6,3 +6,155 @@
 //
 
 import CloudKit
+import Foundation
+import SwiftData
+
+/// Sends local changes to iCloud, then brings the other phone's changes.
+final class CloudSyncService {
+    static let shared = CloudSyncService()
+
+    private var token: CKServerChangeToken?   // "where we stopped last time"
+    private var tokenZone: CKRecordZone.ID?
+    private var isSyncing = false
+    private var syncAgain = false
+
+    private var store: DataStore { DataStore.shared }
+    private var share: CloudShareService { CloudShareService.shared }
+
+    func sync() async {
+        if isSyncing { syncAgain = true; return }
+        isSyncing = true
+        defer { isSyncing = false }
+
+        repeat {
+            syncAgain = false
+            do {
+                guard let (database, zone) = try await location() else { return }
+                try await upload(to: database, zone: zone)
+                try await download(from: database, zone: zone)
+            } catch {
+                // No internet is fine: needsUpload stays true and we retry later.
+                print("Sync failed: \(error)")
+            }
+        } while syncAgain
+    }
+
+    /// Caregiver owns the zone. Learner sees it in the "shared" database.
+    private func location() async throws -> (CKDatabase, CKRecordZone.ID)? {
+        switch UserDefaults.standard.string(forKey: "userRole") {
+        case "caregiver":
+            let database = share.container.privateCloudDatabase
+            _ = try await database.modifyRecordZones(saving: [CKRecordZone(zoneID: share.zoneID)], deleting: [])
+            return (database, share.zoneID)
+        case "learner":
+            let database = share.container.sharedCloudDatabase
+            let zones = try await database.allRecordZones()
+            let zone = zones.first(where: { $0.zoneID.zoneName == share.zoneID.zoneName })
+            UserDefaults.standard.set(zone != nil, forKey: "isLinked")
+            guard let zone else { return nil }
+            return (database, zone.zoneID)
+        default:
+            return nil
+        }
+    }
+
+    private func upload(to database: CKDatabase, zone: CKRecordZone.ID) async throws {
+        var records: [CKRecord] = []
+        var whenSent: [String: Date] = [:]
+        let items = store.items().filter(\.needsUpload)
+        let done = store.completions().filter(\.needsUpload)
+
+        // Photos and videos are sent as files. Delete them when we finish.
+        var temporaryFiles: [URL] = []
+        defer { temporaryFiles.forEach { try? FileManager.default.removeItem(at: $0) } }
+
+        for item in items {
+            let name = item.id.uuidString
+            let record = CKRecord(recordType: "RoutineItem", recordID: .init(recordName: name, zoneID: zone))
+            record["title"] = item.title
+            record["categoryName"] = item.categoryName
+            record["order"] = item.order
+            record["isRemoved"] = item.isRemoved ? 1 : 0
+            if let photo = item.photo {
+                let file = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+                try photo.write(to: file)
+                temporaryFiles.append(file)
+                record["photo"] = CKAsset(fileURL: file)
+            }
+            if let video = item.video {
+                let file = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".mp4")
+                try video.write(to: file)
+                temporaryFiles.append(file)
+                record["video"] = CKAsset(fileURL: file)
+            }
+            whenSent[name] = item.updatedAt
+            records.append(record)
+        }
+        for completion in done {
+            let record = CKRecord(recordType: "Completion", recordID: .init(recordName: completion.id, zoneID: zone))
+            record["itemID"] = completion.itemID.uuidString
+            record["date"] = completion.date
+            records.append(record)
+        }
+
+        // CloudKit accepts a limited number at once, so send in groups.
+        for start in stride(from: 0, to: records.count, by: 200) {
+            let group = Array(records[start..<min(start + 200, records.count)])
+            let result = try await database.modifyRecords(
+                saving: group, deleting: [], savePolicy: .changedKeys, atomically: false)
+
+            for (id, outcome) in result.saveResults {
+                guard case .success = outcome else { continue }
+                if let item = items.first(where: { $0.id.uuidString == id.recordName }),
+                   item.updatedAt == whenSent[id.recordName] {
+                    item.needsUpload = false
+                }
+                done.first { $0.id == id.recordName }?.needsUpload = false
+            }
+        }
+        try store.context.save()
+    }
+
+    private func download(from database: CKDatabase, zone: CKRecordZone.ID) async throws {
+        if tokenZone != zone { token = nil; tokenZone = zone }
+        var more = true
+        while more {
+            let changes = try await database.recordZoneChanges(inZoneWith: zone, since: token)
+            for (_, result) in changes.modificationResultsByID {
+                apply(try result.get().record)
+            }
+            try store.context.save()
+            token = changes.changeToken
+            more = changes.moreComing
+        }
+    }
+
+    private func apply(_ record: CKRecord) {
+        if record.recordType == "RoutineItem", let id = UUID(uuidString: record.recordID.recordName) {
+            let existing = store.items().first { $0.id == id }
+            if existing?.needsUpload == true { return }   // keep our unsent change
+
+            let item = existing ?? RoutineItem(id: id, title: "")
+            item.title = record["title"] as? String ?? ""
+            item.categoryName = record["categoryName"] as? String ?? ""
+            item.order = record["order"] as? Int ?? 0
+            item.isRemoved = (record["isRemoved"] as? Int) == 1
+            if let url = (record["photo"] as? CKAsset)?.fileURL {
+                item.photo = try? Data(contentsOf: url)
+            }
+            if let url = (record["video"] as? CKAsset)?.fileURL {
+                item.video = try? Data(contentsOf: url)
+            }
+            item.needsUpload = false
+            if existing == nil { store.context.insert(item) }
+        } else if record.recordType == "Completion",
+                  let text = record["itemID"] as? String, let itemID = UUID(uuidString: text),
+                  let date = record["date"] as? Date,
+                  !store.completions().contains(where: { $0.id == record.recordID.recordName }) {
+            let completion = Completion(itemID: itemID, date: date)
+            completion.id = record.recordID.recordName
+            completion.needsUpload = false
+            store.context.insert(completion)
+        }
+    }
+}
