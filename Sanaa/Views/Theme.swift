@@ -21,3 +21,9 @@ extension Font {
     static let appCardTitle = readex(36, .bold, relativeTo: .largeTitle)
     static let appButton = readex(22, .bold, relativeTo: .title2)
 }
+extension Color {
+    static let sanaNavy = Color(.displayP3, red: 32/255, green: 46/255, blue: 106/255)
+    static let sanaYellow = Color(.displayP3, red: 245/255, green: 195/255, blue: 68/255)
+    static let sanaCream = Color(.displayP3, red: 251/255, green: 241/255, blue: 208/255)
+    static let sanaBeige = Color(.displayP3, red: 236/255, green: 229/255, blue: 216/255)
+}

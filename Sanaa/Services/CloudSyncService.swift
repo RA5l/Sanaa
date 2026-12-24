@@ -64,6 +64,10 @@ final class CloudSyncService {
         let items = store.items().filter(\.needsUpload)
         let done = store.completions().filter(\.needsUpload)
 
+        // Photos and videos are sent as files. Delete them when we finish.
+        var temporaryFiles: [URL] = []
+        defer { temporaryFiles.forEach { try? FileManager.default.removeItem(at: $0) } }
+
         for item in items {
             let name = item.id.uuidString
             let record = CKRecord(recordType: "RoutineItem", recordID: .init(recordName: name, zoneID: zone))
@@ -74,7 +78,14 @@ final class CloudSyncService {
             if let photo = item.photo {
                 let file = FileManager.default.temporaryDirectory.appendingPathComponent(name)
                 try photo.write(to: file)
+                temporaryFiles.append(file)
                 record["photo"] = CKAsset(fileURL: file)
+            }
+            if let video = item.video {
+                let file = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".mp4")
+                try video.write(to: file)
+                temporaryFiles.append(file)
+                record["video"] = CKAsset(fileURL: file)
             }
             whenSent[name] = item.updatedAt
             records.append(record)
@@ -130,6 +141,9 @@ final class CloudSyncService {
             item.isRemoved = (record["isRemoved"] as? Int) == 1
             if let url = (record["photo"] as? CKAsset)?.fileURL {
                 item.photo = try? Data(contentsOf: url)
+            }
+            if let url = (record["video"] as? CKAsset)?.fileURL {
+                item.video = try? Data(contentsOf: url)
             }
             item.needsUpload = false
             if existing == nil { store.context.insert(item) }
