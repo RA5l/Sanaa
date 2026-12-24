@@ -10,18 +10,21 @@ import SwiftData
 
 /// The only place that saves and reads data on the phone.
 final class DataStore {
-    static let shared = DataStore()
+    static let shared = DataStore(inMemory: false)
 
     let container: ModelContainer
     var context: ModelContext { container.mainContext }
 
-    private init() {
+    private let inMemory: Bool
+
+    init(inMemory: Bool) {
+        self.inMemory = inMemory
         do {
             // .none: CloudSyncService does the syncing, not SwiftData.
             // Team: add your models (like Reward.self) to this list.
             container = try ModelContainer(
                 for: RoutineItem.self, Completion.self,
-                configurations: ModelConfiguration(cloudKitDatabase: .none))
+                configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none))
         } catch {
             fatalError("Could not open the database: \(error)")
         }
@@ -55,6 +58,7 @@ final class DataStore {
 
     private func saveAndSync() {
         do { try context.save() } catch { print("Saving failed: \(error)") }
+        guard !inMemory else { return }
         Task { await CloudSyncService.shared.sync() }
     }
 }
