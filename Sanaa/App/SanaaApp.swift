@@ -7,10 +7,16 @@
 
 import SwiftUI
 
-@main struct SanaaApp: App {
+@main
+struct SanaaApp: App {
+
+    
+    @State private var appContainer = AppContainer()
+
     var body: some Scene {
         WindowGroup {
-            OnboardingView()
+            GiftView(userName: "راشد")
+                .environment(appContainer)
+        }
         }
     }
-}
