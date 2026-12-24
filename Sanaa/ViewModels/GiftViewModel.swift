@@ -32,16 +32,15 @@ final class GiftViewModel {
         self.youthName = youthName
     }
 
-    var greeting: LocalizedStringResource {
-        youthName.isEmpty ? "gift.bravo" : "gift.bravo.name \(youthName)"
-    }
-
     var isPlaying: Bool { media.isPlaying }
 
     var progress: Double { media.playbackProgress }
 
-    func greet() {
-        speech.speak(String(localized: greeting))
+    func greet(in locale: Locale) {
+        let text = youthName.isEmpty
+            ? String(localized: "gift.bravo", bundle: locale.bundle)
+            : String(localized: "gift.bravo.name \(youthName)", bundle: locale.bundle)
+        speech.speak(text, locale: locale)
     }
 
     func open() {

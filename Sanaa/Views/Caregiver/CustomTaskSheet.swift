@@ -15,10 +15,10 @@ import UniformTypeIdentifiers
 
 // MARK: - View
 
-/// "مهمة جديدة", and "قسم جديد" when isCategory is true.
+/// New task sheet, or new category when isCategory is true.
 struct CustomTaskSheet: View {
     var isCategory = false
-    var learnerName = "راشد"
+    var learnerName = ""
     /// name, picture, and video (nil if a photo was chosen)
     let onSave: (String, Data, Data?) -> Void
 
@@ -33,7 +33,7 @@ struct CustomTaskSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     mediaButton
                     if let message = viewModel.errorMessage {
-                        Text(message).font(.appFootnote).foregroundStyle(.red)
+                        Text(LocalizedStringKey(message)).font(.appFootnote).foregroundStyle(.red)
                     }
                     nameField
                 }
@@ -57,15 +57,15 @@ struct CustomTaskSheet: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button("إغلاق", systemImage: "xmark") { dismiss() }
+            Button("common.close", systemImage: "xmark") { dismiss() }
         }
         ToolbarItem(placement: .principal) {
-            Text(isCategory ? "قسم جديد" : "مهمة جديدة")
+            Text(LocalizedStringKey(isCategory ? "categories.newCategory" : "categories.newTask"))
                 .font(.appHeadline)
                 .foregroundStyle(Color.sanaNavy)
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button("حفظ", systemImage: "checkmark", action: save)
+            Button("common.save", systemImage: "checkmark", action: save)
                 .buttonStyle(.glassProminent)
                 .tint(.sanaNavy)
                 .disabled(!viewModel.canSave)
@@ -78,7 +78,7 @@ struct CustomTaskSheet: View {
             .disabled(viewModel.isLoading)
             .overlay(alignment: .topLeading) {
                 if !isCategory {
-                    Text("مهام خاصة").font(.appFootnote)
+                    Text("customTask.category").font(.appFootnote)
                         .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(.white, in: Capsule())
                         .padding(12)
@@ -104,7 +104,7 @@ struct CustomTaskSheet: View {
                         .foregroundStyle(Color.sanaYellow)
                         .frame(width: 56, height: 56)
                         .background(Color.sanaNavy, in: Circle())
-                    Text(isCategory ? "أضف صورة" : "أضف صورة أو فيديو").font(.readex(15))
+                    Text(LocalizedStringKey(isCategory ? "customTask.addPhoto" : "customTask.addMedia")).font(.readex(15))
                 }
             }
         }
@@ -114,13 +114,19 @@ struct CustomTaskSheet: View {
 
     private var nameField: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("الاسم").font(.readex(15))
-            TextField("مثلًا: يسقي الزرع", text: $viewModel.name)
+            Text("customTask.name").font(.readex(15))
+            TextField("customTask.name.placeholder", text: $viewModel.name)
                 .font(.appBody)
                 .padding(.horizontal, 16)
                 .frame(minHeight: 52)
                 .overlay(RoundedRectangle(cornerRadius: 24).stroke(.gray.opacity(0.3)))
-            Text("الاسم والصورة لازم، عشان \(learnerName) يعرف \(isCategory ? "القسم" : "المهمة")")
+            Group {
+                if isCategory {
+                    Text("customTask.footer.category \(learnerName)")
+                } else {
+                    Text("customTask.footer.task \(learnerName)")
+                }
+            }
                 .font(.appFootnote)
                 .foregroundStyle(.secondary)
         }
@@ -135,7 +141,7 @@ struct CustomTaskSheet: View {
 
 // MARK: - ViewModel
 
-/// The logic behind "مهمة جديدة".
+/// The logic behind the new task sheet.
 @Observable
 final class CustomTaskViewModel {
     var name = ""
@@ -164,7 +170,7 @@ final class CustomTaskViewModel {
                 media = try MediaProcessor.photo(from: data)
             }
         } catch {
-            errorMessage = (error as? TaskMediaError ?? .unreadable).errorDescription
+            errorMessage = (error as? TaskMediaError) == .videoTooLong ? "customTask.error.videoTooLong" : "media.error.unreadable"
         }
     }
 }
@@ -177,15 +183,8 @@ struct ProcessedMedia {
     let video: Data?
 }
 
-enum TaskMediaError: LocalizedError {
+enum TaskMediaError: Error {
     case videoTooLong, unreadable
-
-    var errorDescription: String? {
-        switch self {
-        case .videoTooLong: "الفيديو طويل، أقصى مدة ١٥ ثانية"
-        case .unreadable: "ما قدرنا نفتح الملف، جرّب مرة ثانية"
-        }
-    }
 }
 
 /// Makes photos and videos small enough to sync.

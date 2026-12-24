@@ -20,16 +20,14 @@ struct WaitingInviteView: View {
     @State private var isChecking = false
     @State private var notFound = false
     @State private var speaker = AVSpeechSynthesizer()
-
-    private let title = "ننتظر دعوة أهلك"
-    private let message = "خلّهم يرسلون لك الرابط، وبعدين اضغط عليه"
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                roundButton("chevron.backward", "رجوع", action: onBack)
+                roundButton("chevron.backward", "common.back", action: onBack)
                 Spacer()
-                roundButton("speaker.wave.2.fill", "اسمع") { speak() }
+                roundButton("speaker.wave.2.fill", "common.listen") { speak() }
             }
 
             Spacer()
@@ -48,13 +46,13 @@ struct WaitingInviteView: View {
             }
             .accessibilityHidden(true)
 
-            Text(title)
+            Text("waiting.title")
                 .font(.appTitle)
                 .foregroundStyle(navy)
                 .multilineTextAlignment(.center)
                 .padding(.top, 32)
 
-            Text(message)
+            Text("waiting.message")
                 .font(.appBody)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -63,7 +61,7 @@ struct WaitingInviteView: View {
             Spacer()
 
             if notFound {
-                Text("ما وصلت الدعوة للحين")
+                Text("waiting.notFound")
                     .font(.appFootnote)
                     .foregroundStyle(navy)
                     .padding(.bottom, 12)
@@ -76,7 +74,7 @@ struct WaitingInviteView: View {
                     if isChecking {
                         ProgressView().tint(.white)
                     } else {
-                        Text("وصلتني الدعوة").font(.appButton)
+                        Text("waiting.check").font(.appButton)
                     }
                 }
                 .foregroundStyle(.white)
@@ -89,7 +87,7 @@ struct WaitingInviteView: View {
         .background(Color.white)
     }
 
-    private func roundButton(_ icon: String, _ label: String,
+    private func roundButton(_ icon: String, _ label: LocalizedStringKey,
                              action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
@@ -97,13 +95,15 @@ struct WaitingInviteView: View {
                 .frame(width: 48, height: 48)
                 .background(Color(.systemGray6), in: Circle())
         }
-        .accessibilityLabel(label)
+        .accessibilityLabel(Text(label))
     }
 
     private func speak() {
         speaker.stopSpeaking(at: .immediate)
+        let title = String(localized: "waiting.title", bundle: locale.bundle)
+        let message = String(localized: "waiting.message", bundle: locale.bundle)
         let words = AVSpeechUtterance(string: "\(title). \(message)")
-        words.voice = AVSpeechSynthesisVoice(language: "ar-SA")
+        words.voice = AVSpeechSynthesisVoice(language: locale.identifier(.bcp47))
         speaker.speak(words)
     }
 

@@ -4,6 +4,86 @@
     "" : {
 
     },
+    "addTask.daily" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل يوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every day"
+          }
+        }
+      }
+    },
+    "addTask.howOften" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كم مرة؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How often?"
+          }
+        }
+      }
+    },
+    "addTask.specificDays" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيام محددة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specific days"
+          }
+        }
+      }
+    },
+    "addTask.todayOnly" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم فقط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today only"
+          }
+        }
+      }
+    },
+    "addTask.todayOnly.footer" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنحذف لحالها بعد اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed automatically after today"
+          }
+        }
+      }
+    },
     "app.name" : {
       "localizations" : {
         "ar" : {
@@ -16,6 +96,137 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sanaa"
+          }
+        }
+      }
+    },
+    "categories.error.categoryExists" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "القسم موجود مسبقًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This category already exists"
+          }
+        }
+      }
+    },
+    "categories.error.image" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر تحميل صورة المهمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load the task image"
+          }
+        }
+      }
+    },
+    "categories.error.taskExists" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المهمة موجودة في هذا القسم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This task is already in this category"
+          }
+        }
+      }
+    },
+    "categories.needsCompanion" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحتاج مرافق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs a companion"
+          }
+        }
+      }
+    },
+    "categories.newCategory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قسم جديد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New category"
+          }
+        }
+      }
+    },
+    "categories.newTask" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مهمة جديدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New task"
+          }
+        }
+      }
+    },
+    "categories.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر القسم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a category"
+          }
+        }
+      }
+    },
+    "common.back" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رجوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
           }
         }
       }
@@ -101,6 +312,22 @@
         }
       }
     },
+    "common.next" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
     "common.ok" : {
       "localizations" : {
         "ar" : {
@@ -129,6 +356,137 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save"
+          }
+        }
+      }
+    },
+    "customTask.addMedia" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صورة أو فيديو"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a photo or video"
+          }
+        }
+      }
+    },
+    "customTask.addPhoto" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صورة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a photo"
+          }
+        }
+      }
+    },
+    "customTask.category" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مهام خاصة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom tasks"
+          }
+        }
+      }
+    },
+    "customTask.error.videoTooLong" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفيديو طويل، أقصى مدة ١٥ ثانية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video is too long, 15 seconds max"
+          }
+        }
+      }
+    },
+    "customTask.footer.category %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم والصورة لازم، عشان %@ يعرف القسم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name and photo are required so %@ recognizes the category"
+          }
+        }
+      }
+    },
+    "customTask.footer.task %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم والصورة لازم، عشان %@ يعرف المهمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name and photo are required so %@ recognizes the task"
+          }
+        }
+      }
+    },
+    "customTask.name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "customTask.name.placeholder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثلًا: يسقي الزرع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Water the plants"
           }
         }
       }
@@ -554,6 +912,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The video must be one minute or less."
+          }
+        }
+      }
+    },
+    "onboarding.namePlaceholder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "onboarding.namePrompt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وش اسم صاحب الرحلة؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's the journey owner's name?"
+          }
+        }
+      }
+    },
+    "onboarding.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مين انت؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who are you?"
           }
         }
       }
@@ -1027,7 +1433,6 @@
       }
     },
     "role.caregiver" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1061,7 +1466,6 @@
       }
     },
     "role.youth" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1478,97 +1882,151 @@
         }
       }
     },
-    "أحسنت! خلصت مهام اليوم" : {
-
-    },
-    "أضف صورة" : {
-
-    },
-    "أضف صورة أو فيديو" : {
-
-    },
-    "إغلاق" : {
-
-    },
-    "الاسم" : {
-
-    },
-    "الاسم والصورة لازم، عشان %@ يعرف %@" : {
+    "today.allDone" : {
+      "extractionState" : "stale",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحسنت! خلصت مهام اليوم"
+          }
+        },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "الاسم والصورة لازم، عشان %1$@ يعرف %2$@"
+            "state" : "translated",
+            "value" : "Well done! You finished today's tasks"
           }
         }
       }
     },
-    "التالي" : {
-
-    },
-    "الصورة غير متوفرة" : {
-
-    },
-    "المهمة %@ من %@" : {
+    "today.done" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلصت"
+          }
+        },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "المهمة %1$@ من %2$@"
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
     },
-    "تحتاج مرافق" : {
-
+    "today.empty" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد مهام اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tasks today"
+          }
+        }
+      }
     },
-    "تنحذف لحالها بعد اليوم" : {
-
+    "today.noImage" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة غير متوفرة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image not available"
+          }
+        }
+      }
     },
-    "حسنًا" : {
-
+    "today.progress %lld %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المهمة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task %1$lld of %2$lld"
+          }
+        }
+      }
     },
-    "حفظ" : {
-
+    "waiting.check" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصلتني الدعوة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I got the invitation"
+          }
+        }
+      }
     },
-    "خلصت" : {
-
+    "waiting.message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلّهم يرسلون لك الرابط، وبعدين اضغط عليه"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask them to send you the link, then tap it"
+          }
+        }
+      }
     },
-    "رجوع" : {
-
+    "waiting.notFound" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما وصلت الدعوة للحين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The invitation hasn't arrived yet"
+          }
+        }
+      }
     },
-    "سنع" : {
-
-    },
-    "قسم جديد" : {
-
-    },
-    "كم مرة؟" : {
-
-    },
-    "لا توجد مهام اليوم" : {
-
-    },
-    "ما وصلت الدعوة للحين" : {
-
-    },
-    "مثلًا: يسقي الزرع" : {
-
-    },
-    "مهام خاصة" : {
-
-    },
-    "مهمة جديدة" : {
-
-    },
-    "مين انت ؟" : {
-
-    },
-    "وش اسم صاحب الرحلة؟" : {
-
-    },
-    "وصلتني الدعوة" : {
-
+    "waiting.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ننتظر دعوة أهلك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for your family's invitation"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

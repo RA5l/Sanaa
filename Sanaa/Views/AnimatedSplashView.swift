@@ -1,4 +1,4 @@
-
+//
 //  AnimatedSplashView.swift
 //  Sanaa
 //
@@ -40,7 +40,7 @@ struct AnimatedSplashView: View {
                 }
 
                 // The name comes from the bottom
-                Text("سنع")
+                Text("app.name")
                     .font(.system(size: 64, weight: .bold))
                     .foregroundStyle(navy)
                     .offset(y: showName ? 0 : 195)
@@ -51,7 +51,7 @@ struct AnimatedSplashView: View {
         }
         .ignoresSafeArea()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("سنع")
+        .accessibilityLabel(Text("app.name"))
         .task { await play() }
     }
 

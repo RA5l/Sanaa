@@ -8,6 +8,18 @@
 import SwiftUI
 
 struct AddTaskSheet: View {
+    private enum Frequency: CaseIterable {
+        case daily, specificDays, todayOnly
+
+        var titleKey: LocalizedStringKey {
+            switch self {
+            case .daily: "addTask.daily"
+            case .specificDays: "addTask.specificDays"
+            case .todayOnly: "addTask.todayOnly"
+            }
+        }
+    }
+
     let title: String
     let category: String
     let image: UIImage?
@@ -15,21 +27,26 @@ struct AddTaskSheet: View {
     let onSave: (RepeatRule) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var frequency = "كل يوم"
-    @State private var selectedDays: Set<String> = []
-    private let days = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"]
+    @Environment(\.locale) private var locale
+    @State private var frequency = Frequency.daily
+    @State private var selectedDays: Set<Int> = []
     private let weekdays = [7, 1, 2, 3, 4, 5, 6]
 
     private var repeatRule: RepeatRule? {
         switch frequency {
-        case "أيام محددة":
-            let picked = days.indices.filter { selectedDays.contains(days[$0]) }.map { weekdays[$0] }
-            return picked.isEmpty ? nil : .specificDays(Set(picked))
-        case "اليوم فقط":
-            return .todayOnly(RoutineRules.dayKey(for: .now))
-        default:
-            return .daily
+        case .daily:
+            .daily
+        case .specificDays:
+            selectedDays.isEmpty ? nil : .specificDays(selectedDays)
+        case .todayOnly:
+            .todayOnly(RoutineRules.dayKey(for: .now))
         }
+    }
+
+    private func dayName(_ weekday: Int) -> String {
+        var calendar = Calendar.current
+        calendar.locale = locale
+        return calendar.weekdaySymbols[weekday - 1]
     }
 
     var body: some View {
@@ -46,22 +63,22 @@ struct AddTaskSheet: View {
                                 .glassEffect(.regular, in: .rect(cornerRadius: 26))
                                 .accessibilityLabel(title)
                         }
-                        Text(category).font(.appFootnote).foregroundStyle(.brown)
+                        Text(verbatim: category).font(.appFootnote).foregroundStyle(.brown)
                             .padding(.horizontal, 12).padding(.vertical, 5)
                             .background(.white, in: Capsule()).padding(12)
                     }
                     .frame(height: video == nil ? 182 : 220)
                     .clipShape(.rect(cornerRadius: 26))
-                    Text("كم مرة؟").font(.appCallout).opacity(0.75).padding(.top, 12)
+                    Text("addTask.howOften").font(.appCallout).opacity(0.75).padding(.top, 12)
                     VStack(spacing: 0) {
-                        ForEach(["كل يوم", "أيام محددة", "اليوم فقط"], id: \.self) { option in
-                            if option != "كل يوم" { Divider() }
+                        ForEach(Frequency.allCases, id: \.self) { option in
+                            if option != .daily { Divider() }
                             Button { frequency = option } label: {
                                 HStack {
                                     VStack(alignment: .leading) {
-                                        Text(option).font(.appBody)
-                                        if option == "اليوم فقط" {
-                                            Text("تنحذف لحالها بعد اليوم").font(.appFootnote).opacity(0.75)
+                                        Text(option.titleKey).font(.appBody)
+                                        if option == .todayOnly {
+                                            Text("addTask.todayOnly.footer").font(.appFootnote).opacity(0.75)
                                         }
                                     }
                                     Spacer()
@@ -70,15 +87,15 @@ struct AddTaskSheet: View {
                                 .frame(minHeight: 60).contentShape(Rectangle())
                             }
                             .accessibilityAddTraits(frequency == option ? .isSelected : [])
-                            if option == "أيام محددة" && frequency == option {
+                            if option == .specificDays && frequency == option {
                                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 70))]) {
-                                    ForEach(days, id: \.self) { day in
+                                    ForEach(weekdays, id: \.self) { day in
                                         let selected = selectedDays.contains(day)
                                         Button {
                                             if selected { selectedDays.remove(day) }
                                             else { selectedDays.insert(day) }
                                         } label: {
-                                            Text(day).font(.readex(14, .medium))
+                                            Text(verbatim: dayName(day)).font(.readex(14, .medium))
                                                 .frame(maxWidth: .infinity, minHeight: 46)
                                                 .foregroundStyle(selected ? .white : Color(.ink))
                                                 .background(selected ? Color(.ink) : Color(.systemGray6), in: Capsule())
@@ -100,11 +117,11 @@ struct AddTaskSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("إغلاق", systemImage: "xmark") { dismiss() }
+                    Button("common.close", systemImage: "xmark") { dismiss() }
                         .labelStyle(.iconOnly)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("حفظ", systemImage: "checkmark") {
+                    Button("common.save", systemImage: "checkmark") {
                         if let repeatRule { onSave(repeatRule) }
                     }
                     .labelStyle(.iconOnly)
@@ -118,5 +135,8 @@ struct AddTaskSheet: View {
 }
 
 #Preview {
-    AddTaskSheet(title: "تقديم التمر", category: "الضيافة", image: UIImage(named: "taskHospitality3")) { _ in }
+    let category = TaskLibrary.categories[5]
+    AddTaskSheet(title: TaskLibrary.titles[category]?[2] ?? "", category: category,
+                 image: UIImage(named: "taskHospitality3")) { _ in }
+        .arabicPreview()
 }

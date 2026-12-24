@@ -40,7 +40,7 @@ final class CategoriesViewModel {
     func addCustom(_ name: String, photo: Data, video: Data? = nil) {
         if let category {
             guard !titles.contains(name) else {
-                error = "المهمة موجودة في هذا القسم"
+                error = "categories.error.taskExists"
                 return
             }
             customPhotos[category, default: [:]][name] = photo
@@ -48,7 +48,7 @@ final class CategoriesViewModel {
             selection.append(name)
         } else {
             guard !categories.contains(name) else {
-                error = "القسم موجود مسبقًا"
+                error = "categories.error.categoryExists"
                 return
             }
             covers[name] = photo
@@ -71,7 +71,7 @@ final class CategoriesViewModel {
     func saveCurrent(in store: DataStore, repeatRule: RepeatRule) {
         guard let category, let title = queue.first,
               let photo = customPhotos[category]?[title] ?? image(for: title)?.pngData() else {
-            error = "تعذر تحميل صورة المهمة"
+            error = "categories.error.image"
             return
         }
         store.addTask(title: title, photo: photo, video: video(for: title), categoryName: category, repeatRule: repeatRule)

@@ -13,7 +13,7 @@ private let navy = Color(.displayP3, red: 32/255, green: 46/255, blue: 106/255)
 private let yellow = Color(.displayP3, red: 245/255, green: 195/255, blue: 68/255)
 private let beige = Color(.displayP3, red: 236/255, green: 229/255, blue: 216/255)
 
-/// Splash, then "مين انت؟", then the right home page.
+/// Splash, then role selection, then the right home page.
 struct OnboardingView: View {
     let container: AppContainer
     @AppStorage("userRole") private var role = ""
@@ -81,9 +81,9 @@ struct OnboardingView: View {
     private var roleSelection: some View {
         ScrollView {
             VStack(spacing: 32) {
-                Text("مين انت ؟").font(.appLargeTitle)
-                card("صاحب الرحلة", "RoleLearner", value: "learner")
-                card("مقدم الرعاية", "RoleCaregiver", value: "caregiver")
+                Text("onboarding.title").font(.appLargeTitle)
+                card("role.youth", "RoleLearner", value: "learner")
+                card("role.caregiver", "RoleCaregiver", value: "caregiver")
             }
             .foregroundStyle(navy)
             .padding(.top, 64)
@@ -92,7 +92,7 @@ struct OnboardingView: View {
         .background(Color.white)
     }
 
-    private func card(_ title: String, _ image: String, value: String) -> some View {
+    private func card(_ title: LocalizedStringKey, _ image: String, value: String) -> some View {
         Button { role = value } label: {
             VStack(spacing: 8) {
                 Text(title).font(.appButton).padding(.top, 16)
@@ -113,10 +113,10 @@ struct OnboardingView: View {
 
     private var nameEntry: some View {
         VStack(spacing: 24) {
-            Text("وش اسم صاحب الرحلة؟").font(.appButton)
-            TextField("الاسم", text: $nameDraft)
+            Text("onboarding.namePrompt").font(.appButton)
+            TextField("onboarding.namePlaceholder", text: $nameDraft)
                 .textFieldStyle(.roundedBorder)
-            Button("التالي") {
+            Button("common.next") {
                 learnerName = nameDraft.trimmingCharacters(in: .whitespaces)
             }
             .buttonStyle(.borderedProminent)
@@ -132,7 +132,7 @@ struct OnboardingView: View {
                     .foregroundStyle(navy)
                     .frame(width: 44, height: 44)
             }
-            .accessibilityLabel("رجوع")
+            .accessibilityLabel(Text("common.back"))
             .padding(16)
         }
     }

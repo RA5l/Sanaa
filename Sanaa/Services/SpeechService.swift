@@ -12,7 +12,7 @@ import UIKit
 final class SpeechService {
     private let synthesizer = AVSpeechSynthesizer()
 
-    func speak(_ text: String) {
+    func speak(_ text: String, locale: Locale) {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         guard !UIAccessibility.isVoiceOverRunning else {
@@ -21,7 +21,7 @@ final class SpeechService {
         }
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: Bundle.main.preferredLocalizations.first)
+        utterance.voice = AVSpeechSynthesisVoice(language: locale.identifier(.bcp47))
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
         utterance.prefersAssistiveTechnologySettings = true
         synthesizer.speak(utterance)
@@ -29,5 +29,16 @@ final class SpeechService {
 
     func stop() {
         synthesizer.stopSpeaking(at: .immediate)
+    }
+}
+
+extension Locale {
+    var bundle: Bundle {
+        guard
+            let code = language.languageCode?.identifier,
+            let path = Bundle.main.path(forResource: code, ofType: "lproj"),
+            let bundle = Bundle(path: path)
+        else { return .main }
+        return bundle
     }
 }

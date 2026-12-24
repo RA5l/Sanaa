@@ -112,6 +112,65 @@ struct AudioWaveform: View {
     }
 }
 
+struct ConfettiView: UIViewRepresentable {
+    var colors: [Color] = [.ink, .accent]
+    var duration: TimeInterval = 2.5
+
+    func makeUIView(context: Context) -> ConfettiHostView {
+        ConfettiHostView(colors: colors.map { UIColor($0) }, duration: duration)
+    }
+
+    func updateUIView(_ view: ConfettiHostView, context: Context) {}
+}
+
+final class ConfettiHostView: UIView {
+    private let emitter = CAEmitterLayer()
+
+    init(colors: [UIColor], duration: TimeInterval) {
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        emitter.emitterShape = .line
+        emitter.beginTime = CACurrentMediaTime()
+        emitter.emitterCells = colors.flatMap { color in
+            [Self.cell(color: color, size: CGSize(width: 12, height: 7)),
+             Self.cell(color: color, size: CGSize(width: 7, height: 7))]
+        }
+        layer.addSublayer(emitter)
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration) { [weak self] in
+            self?.emitter.birthRate = 0
+        }
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        emitter.frame = bounds
+        emitter.emitterPosition = CGPoint(x: bounds.midX, y: -10)
+        emitter.emitterSize = CGSize(width: bounds.width, height: 1)
+    }
+
+    private static func cell(color: UIColor, size: CGSize) -> CAEmitterCell {
+        let cell = CAEmitterCell()
+        cell.contents = UIGraphicsImageRenderer(size: size).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        }.cgImage
+        cell.color = color.cgColor
+        cell.birthRate = 8
+        cell.lifetime = 7
+        cell.velocity = 160
+        cell.velocityRange = 60
+        cell.emissionLongitude = .pi
+        cell.emissionRange = .pi / 5
+        cell.yAcceleration = 90
+        cell.spin = 3
+        cell.spinRange = 5
+        cell.scaleRange = 0.4
+        return cell
+    }
+}
+
 #Preview {
     VStack(spacing: 24) {
         PrimaryButton("routine.setup") {}

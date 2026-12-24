@@ -23,6 +23,7 @@ struct GiftView: View {
     @State private var viewModel: GiftViewModel
     @State private var stage: Stage = .closed
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     let onFinish: () -> Void
 
     init(viewModel: GiftViewModel, onFinish: @escaping () -> Void = {}) {
@@ -43,7 +44,7 @@ struct GiftView: View {
         .background(Color.brandPrimary, in: .rect(cornerRadius: 32))
         .sensoryFeedback(.impact(weight: .medium), trigger: stage)
         .sensoryFeedback(.success, trigger: viewModel.isOpened)
-        .onAppear { viewModel.greet() }
+        .onAppear { viewModel.greet(in: locale) }
         .onDisappear { viewModel.stop() }
     }
 
@@ -57,7 +58,7 @@ struct GiftView: View {
             .font(.system(size: 35))
             .foregroundStyle(Color.accent)
             .accessibilityHidden(true)
-            Text(viewModel.greeting)
+            greeting
                 .font(.appLargeTitle)
                 .foregroundStyle(.ink)
                 .multilineTextAlignment(.center)
@@ -69,6 +70,10 @@ struct GiftView: View {
                 .disabled(stage != .closed)
         }
         .transition(.opacity)
+    }
+
+    private var greeting: Text {
+        viewModel.youthName.isEmpty ? Text("gift.bravo") : Text("gift.bravo.name \(viewModel.youthName)")
     }
 
     private var box: some View {

@@ -91,14 +91,10 @@ private struct TaskProgress: View {
     let current: UUID
     let done: Set<UUID>
 
-    private func number(_ value: Int) -> String {
-        value.formatted(.number.locale(Locale(identifier: "ar-SA-u-nu-arab")))
-    }
-
     var body: some View {
         let position = items.filter { done.contains($0.id) }.count + 1
         VStack(spacing: 10) {
-            Text("المهمة \(number(position)) من \(number(items.count))").font(.appButton)
+            Text("today.progress \(position) \(items.count)").font(.appButton)
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
                     ForEach(items) { item in
@@ -110,7 +106,7 @@ private struct TaskProgress: View {
                                 Image(systemName: "checkmark").bold().foregroundStyle(Color(.accent))
                             } else if item.id == current {
                                 Circle().fill(Color(.accent))
-                                Text(number(position)).font(.appHeadline)
+                                Text(position, format: .number).font(.appHeadline)
                             }
                         }
                         .frame(width: 34, height: 34)
@@ -147,13 +143,20 @@ private struct DayState: View {
             .foregroundStyle(Color(.accent))
             .symbolEffectsRemoved(reduceMotion)
             .accessibilityHidden(true)
-            Text(isEmpty ? "لا توجد مهام اليوم" : "أحسنت! خلصت مهام اليوم")
+            Text(LocalizedStringKey(isEmpty ? "today.empty" : "today.allDone"))
                 .font(.appTitle)
                 .multilineTextAlignment(.center)
             Spacer()
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+        .overlay {
+            if !isEmpty && !reduceMotion {
+                ConfettiView()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
     }
 }
 
@@ -178,15 +181,15 @@ private struct YouthTaskCard: View {
                 } else if let asset = TaskLibrary.images[item.title] {
                     Image(asset).resizable().scaledToFit()
                 } else {
-                    Text("الصورة غير متوفرة").font(.appBody)
+                    Text("today.noImage").font(.appBody)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(.canvas), in: .rect(cornerRadius: 14))
-            .accessibilityLabel(item.title)
+            .accessibilityLabel(Text(verbatim: item.title))
             Button(action: finish) {
                 HStack {
-                    Text("خلصت").font(.readex(42, .medium)).foregroundStyle(.white)
+                    Text("today.done").font(.readex(42, .medium)).foregroundStyle(.white)
                     Image(systemName: "checkmark").font(.largeTitle.bold()).foregroundStyle(Color(.accent))
                 }
                 .frame(maxWidth: .infinity, minHeight: 78)

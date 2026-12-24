@@ -9,16 +9,17 @@ import SwiftUI
 
 struct CategoriesView: View {
     var store: DataStore = .shared
-    var learnerName = "راشد"
+    var learnerName = ""
     @State private var model = CategoriesViewModel()
     @State private var adding = false
     @State private var configuring = false
+    @Environment(\.locale) private var locale
 
     var body: some View {
         @Bindable var model = model
         CategoryGrid(model: model) { adding = true }
             .padding(.horizontal, 30)
-            .taskNavigationTitle("اختر القسم")
+            .taskNavigationTitle(String(localized: "categories.title", bundle: locale.bundle))
             .navigationDestination(item: $model.category) { category in
                 TaskChoices(model: model) {
                     model.queue = model.selection
@@ -28,7 +29,7 @@ struct CategoriesView: View {
                 .taskNavigationTitle(category)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button("مهمة جديدة", systemImage: "plus") { adding = true }
+                        Button("categories.newTask", systemImage: "plus") { adding = true }
                     }
                 }
                 .foregroundStyle(Color(.ink))
@@ -57,9 +58,9 @@ struct CategoriesView: View {
                     .presentationDragIndicator(.visible)
                 }
             }
-            .alert(model.error ?? "", isPresented: Binding(
+            .alert(Text(LocalizedStringKey(model.error ?? "")), isPresented: Binding(
                 get: { model.error != nil }, set: { if !$0 { model.error = nil } }
-            )) { Button("حسنًا") { model.error = nil } }
+            )) { Button("common.ok") { model.error = nil } }
             .environment(\.layoutDirection, .rightToLeft)
     }
 }
@@ -120,7 +121,7 @@ private struct CategoryGrid: View {
                                 .stroke(Color(.border), style: StrokeStyle(dash: [10, 8]))
                         }
                 }
-                .accessibilityLabel("قسم جديد")
+                .accessibilityLabel(Text("categories.newCategory"))
             }
             .buttonStyle(.plain)
             .padding(2)
@@ -129,7 +130,6 @@ private struct CategoryGrid: View {
         }
     }
 }
-//اختيار المهام
 private struct TaskChoices: View {
 
     let model: CategoriesViewModel
@@ -167,7 +167,7 @@ private struct TaskChoices: View {
 
                             if title == "صب القهوة" {
 
-                                Text("تحتاج مرافق")
+                                Text("categories.needsCompanion")
                                     .font(.appFootnote)
                                     .foregroundStyle(.brown)
                             }
@@ -201,7 +201,7 @@ private struct TaskChoices: View {
 
         Button(action: next) {
 
-            Text("التالي")
+            Text("common.next")
                 .font(.appHeadline)
                 .foregroundStyle(.white)
                 .frame(width: 190, height: 46)
@@ -218,13 +218,13 @@ private struct TaskChoices: View {
 }
 
 #Preview {
-    @Previewable @State var path = ["اختر القسم"]
+    @Previewable @State var path = ["categories"]
     @Previewable @State var store = DataStore(inMemory: true)
 
     // Simulate the parent route so iOS supplies its native back button.
     NavigationStack(path: $path) {
-        NavigationLink("اختر القسم", value: "اختر القسم")
-            .navigationTitle("الروتين")
+        NavigationLink("categories.title", value: "categories")
+            .navigationTitle("tab.routine")
             .navigationDestination(for: String.self) { _ in
                 CategoriesView(store: store)
             }
