@@ -8,92 +8,103 @@
 import SwiftUI
 import PhotosUI
 import UIKit
+import AVFoundation
+import CoreTransferable
+import Observation
+import UniformTypeIdentifiers
 
-private let navy = Color(.displayP3, red: 32/255, green: 46/255, blue: 106/255)
-private let yellow = Color(.displayP3, red: 245/255, green: 195/255, blue: 68/255)
-private let cream = Color(.displayP3, red: 251/255, green: 241/255, blue: 208/255)
+// MARK: - View
 
 /// "مهمة جديدة", and "قسم جديد" when isCategory is true.
 struct CustomTaskSheet: View {
     var isCategory = false
     var learnerName = "راشد"
-    let onSave: (String, Data) -> Void
+    /// name, picture, and video (nil if a photo was chosen)
+    let onSave: (String, Data, Data?) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var name = ""
+    @State private var viewModel = CustomTaskViewModel()
     @State private var picked: PhotosPickerItem?
-    @State private var photo: Data?
     @State private var showPicker = false
 
-    private var trimmed: String { name.trimmingCharacters(in: .whitespaces) }
-    private var canSave: Bool { !trimmed.isEmpty && photo != nil }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                circleButton("xmark", "إغلاق", background: Color(.systemGray6), tint: .black) { dismiss() }
-                Spacer()
-                Text(isCategory ? "قسم جديد" : "مهمة جديدة").font(.appHeadline)
-                Spacer()
-                circleButton("checkmark", "حفظ", background: navy, tint: .white) {
-                    guard let photo else { return }
-                    onSave(trimmed, photo)
-                    dismiss()
-                }
-                .disabled(!canSave)
-                .opacity(canSave ? 1 : 0.5)
-            }
-
-            Button { showPicker = true } label: { photoBox }
-                .buttonStyle(.plain)
-                .photosPicker(isPresented: $showPicker, selection: $picked, matching: .images)
-                .overlay(alignment: .topLeading) {
-                    if !isCategory {
-                        Text("مهام خاصة").font(.appFootnote)
-                            .padding(.horizontal, 8).padding(.vertical, 4)
-                            .background(.white, in: Capsule())
-                            .padding(12)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    mediaButton
+                    if let message = viewModel.errorMessage {
+                        Text(message).font(.appFootnote).foregroundStyle(.red)
                     }
+                    nameField
                 }
-
-            Text("الاسم").font(.readex(15))
-            TextField("مثلًا: يسقي الزرع", text: $name)
-                .font(.appBody)
-                .padding(.horizontal, 16)
-                .frame(minHeight: 52)
-                .overlay(RoundedRectangle(cornerRadius: 24).stroke(.gray.opacity(0.3)))
-            Text("الاسم والصورة لازم، عشان \(learnerName) يعرف \(isCategory ? "القسم" : "المهمة")")
-                .font(.appFootnote)
-                .foregroundStyle(.secondary)
-            Spacer()
+                .foregroundStyle(Color.sanaNavy)
+                .padding(16)
+            }
+            .background(Color.white)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
+            .photosPicker(isPresented: $showPicker, selection: $picked,
+                          matching: isCategory ? .images : .any(of: [.images, .videos]))
+            .onChange(of: picked) {
+                guard let item = picked else { return }
+                picked = nil    // so the same item can be chosen again
+                Task { await viewModel.load(item) }
+            }
         }
-        .foregroundStyle(navy)
-        .padding(16)
-        .background(Color.white)
         .environment(\.layoutDirection, .rightToLeft)
         .presentationDragIndicator(.visible)
-        .onChange(of: picked) {
-            Task {
-                if let data = try? await picked?.loadTransferable(type: Data.self) {
-                    photo = shrink(data)
-                }
-            }
+    }
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("إغلاق", systemImage: "xmark") { dismiss() }
+        }
+        ToolbarItem(placement: .principal) {
+            Text(isCategory ? "قسم جديد" : "مهمة جديدة")
+                .font(.appHeadline)
+                .foregroundStyle(Color.sanaNavy)
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button("حفظ", systemImage: "checkmark", action: save)
+                .buttonStyle(.glassProminent)
+                .tint(.sanaNavy)
+                .disabled(!viewModel.canSave)
         }
     }
 
-    @ViewBuilder private var photoBox: some View {
+    private var mediaButton: some View {
+        Button { showPicker = true } label: { mediaBox }
+            .buttonStyle(.plain)
+            .disabled(viewModel.isLoading)
+            .overlay(alignment: .topLeading) {
+                if !isCategory {
+                    Text("مهام خاصة").font(.appFootnote)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(.white, in: Capsule())
+                        .padding(12)
+                }
+            }
+    }
+
+    private var mediaBox: some View {
         ZStack {
-            cream
-            if let photo, let image = UIImage(data: photo) {
+            Color.sanaCream
+            if viewModel.isLoading {
+                ProgressView()
+            } else if let media = viewModel.media, let image = UIImage(data: media.picture) {
                 Image(uiImage: image).resizable().scaledToFit()
+                if media.video != nil {
+                    Image(systemName: "play.circle.fill")
+                        .font(.system(size: 48))
+                        .foregroundStyle(.white, Color.sanaNavy)
+                }
             } else {
                 VStack(spacing: 8) {
                     Image(systemName: "camera")
-                        .foregroundStyle(yellow)
+                        .foregroundStyle(Color.sanaYellow)
                         .frame(width: 56, height: 56)
-                        .background(navy, in: Circle())
-                    // Photos only for now. Video comes later.
-                    Text("أضف صورة أو فيديو").font(.readex(15)).foregroundStyle(navy)
+                        .background(Color.sanaNavy, in: Circle())
+                    Text(isCategory ? "أضف صورة" : "أضف صورة أو فيديو").font(.readex(15))
                 }
             }
         }
@@ -101,26 +112,143 @@ struct CustomTaskSheet: View {
         .clipShape(RoundedRectangle(cornerRadius: 24))
     }
 
-    private func circleButton(_ icon: String, _ label: String, background: Color, tint: Color,
-                              action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: icon)
-                .foregroundStyle(tint)
-                .frame(width: 44, height: 44)
-                .background(background, in: Circle())
+    private var nameField: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("الاسم").font(.readex(15))
+            TextField("مثلًا: يسقي الزرع", text: $viewModel.name)
+                .font(.appBody)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 52)
+                .overlay(RoundedRectangle(cornerRadius: 24).stroke(.gray.opacity(0.3)))
+            Text("الاسم والصورة لازم، عشان \(learnerName) يعرف \(isCategory ? "القسم" : "المهمة")")
+                .font(.appFootnote)
+                .foregroundStyle(.secondary)
         }
-        .accessibilityLabel(label)
     }
 
-    /// Makes big photos smaller so they upload quickly.
-    private func shrink(_ data: Data) -> Data? {
-        guard let image = UIImage(data: data) else { return nil }
-        let ratio = min(1, 1024 / max(image.size.width, image.size.height))
-        let size = CGSize(width: image.size.width * ratio, height: image.size.height * ratio)
-        return image.preparingThumbnail(of: size)?.jpegData(compressionQuality: 0.8)
+    private func save() {
+        guard let media = viewModel.media else { return }
+        onSave(viewModel.trimmedName, media.picture, media.video)
+        dismiss()
     }
 }
 
+// MARK: - ViewModel
+
+/// The logic behind "مهمة جديدة".
+@Observable
+final class CustomTaskViewModel {
+    var name = ""
+    private(set) var media: ProcessedMedia?
+    private(set) var isLoading = false
+    private(set) var errorMessage: String?
+
+    var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    var canSave: Bool { !trimmedName.isEmpty && media != nil && !isLoading }
+
+    func load(_ item: PhotosPickerItem) async {
+        isLoading = true
+        errorMessage = nil
+        defer { isLoading = false }
+
+        do {
+            if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
+                guard let movie = try await item.loadTransferable(type: PickedVideo.self) else {
+                    throw MediaError.unreadable
+                }
+                media = try await MediaProcessor.video(at: movie.url)
+            } else {
+                guard let data = try await item.loadTransferable(type: Data.self) else {
+                    throw MediaError.unreadable
+                }
+                media = try MediaProcessor.photo(from: data)
+            }
+        } catch {
+            errorMessage = (error as? MediaError ?? .unreadable).errorDescription
+        }
+    }
+}
+
+// MARK: - Media processing
+
+/// A photo or video that is ready to save.
+struct ProcessedMedia {
+    let picture: Data       // the photo, or the video's first frame
+    let video: Data?
+}
+
+enum MediaError: LocalizedError {
+    case videoTooLong, unreadable
+
+    var errorDescription: String? {
+        switch self {
+        case .videoTooLong: "الفيديو طويل، أقصى مدة ١٥ ثانية"
+        case .unreadable: "ما قدرنا نفتح الملف، جرّب مرة ثانية"
+        }
+    }
+}
+
+/// Makes photos and videos small enough to sync.
+enum MediaProcessor {
+    private static let maxVideoSeconds = 15.0
+    private static let maxSide: CGFloat = 1024
+
+    static func photo(from data: Data) throws -> ProcessedMedia {
+        guard let image = UIImage(data: data) else { throw MediaError.unreadable }
+        let ratio = min(1, maxSide / max(image.size.width, image.size.height))
+        let size = CGSize(width: image.size.width * ratio, height: image.size.height * ratio)
+        guard let small = image.preparingThumbnail(of: size)?.jpegData(compressionQuality: 0.8) else {
+            throw MediaError.unreadable
+        }
+        return ProcessedMedia(picture: small, video: nil)
+    }
+
+    static func video(at url: URL) async throws -> ProcessedMedia {
+        let output = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString + ".mp4")
+        defer {   // always clean up the temporary files
+            try? FileManager.default.removeItem(at: url)
+            try? FileManager.default.removeItem(at: output)
+        }
+
+        let asset = AVURLAsset(url: url)
+        let seconds = try await asset.load(.duration).seconds
+        guard seconds <= maxVideoSeconds + 0.5 else { throw MediaError.videoTooLong }
+
+        guard let export = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset960x540) else {
+            throw MediaError.unreadable
+        }
+        try await export.export(to: output, as: .mp4)
+
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: maxSide, height: maxSide)
+        let frame = try await generator.image(at: .zero).image
+        guard let picture = UIImage(cgImage: frame).jpegData(compressionQuality: 0.8) else {
+            throw MediaError.unreadable
+        }
+        return ProcessedMedia(picture: picture, video: try Data(contentsOf: output))
+    }
+}
+
+/// Copies the chosen video to a place we can read.
+nonisolated struct PickedVideo: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(contentType: .movie) { video in
+            SentTransferredFile(video.url)
+        } importing: { received in
+            let copy = FileManager.default.temporaryDirectory
+                .appendingPathComponent(UUID().uuidString + "." + received.file.pathExtension)
+            try FileManager.default.copyItem(at: received.file, to: copy)
+            return PickedVideo(url: copy)
+        }
+    }
+}
+
+// MARK: - Preview
+
 #Preview {
-    CustomTaskSheet { _, _ in }
+    CustomTaskSheet { _, _, _ in }
 }
