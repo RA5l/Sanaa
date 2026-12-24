@@ -35,9 +35,9 @@ final class DataStore {
         (try? context.fetch(FetchDescriptor<Completion>())) ?? []
     }
 
-    func addTask(title: String, photo: Data?, categoryName: String = "مهام خاصة") {
+    func addTask(title: String, photo: Data?, video: Data? = nil, categoryName: String = "مهام خاصة") {
         let order = (items().map(\.order).max() ?? 0) + 1
-        context.insert(RoutineItem(title: title, categoryName: categoryName, order: order, photo: photo))
+        context.insert(RoutineItem(title: title, categoryName: categoryName, order: order, photo: photo, video: video))
         saveAndSync()
     }
 

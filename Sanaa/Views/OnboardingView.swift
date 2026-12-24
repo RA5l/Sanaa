@@ -29,6 +29,7 @@ struct OnboardingView: View {
             if showSplash {
                 AnimatedSplashView { showSplash = false }
                     .transition(.opacity)
+                    .zIndex(1)      // fades out on top of the next page
             } else if role == "learner" {
                 if isLinked {
                     TempLearnerView()          // team: put the real learner page here
@@ -167,8 +168,8 @@ private struct TempCaregiverView: View {
             .padding(.horizontal, 16)
         }
         .sheet(isPresented: $showTask) {
-            CustomTaskSheet(learnerName: learnerName) { title, photo in
-                DataStore.shared.addTask(title: title, photo: photo)
+            CustomTaskSheet(learnerName: learnerName) { title, photo, video in
+                DataStore.shared.addTask(title: title, photo: photo, video: video)
             }
         }
         .sheet(isPresented: $showLink) { LinkSheet(learnerName: learnerName) }
@@ -191,10 +192,16 @@ private struct TempLearnerView: View {
         List {
             if items.isEmpty { Text("ما فيه مهام اليوم") }
             ForEach(remaining) { item in
-                HStack {
-                    Text(item.title)
-                    Spacer()
-                    Button("خلصت ✓") { DataStore.shared.markDone(item) }
+                VStack {
+                    if let video = item.video {
+                        TaskVideoView(data: video)
+                    }
+                    HStack {
+                        Text(item.title)
+                        Spacer()
+                        Button("خلصت ✓") { DataStore.shared.markDone(item) }
+                            .buttonStyle(.borderless)   // only the button reacts
+                    }
                 }
             }
         }
