@@ -96,7 +96,11 @@ struct OnboardingView: View {
             VStack(spacing: 8) {
                 Text(title).font(.appButton).padding(.top, 16)
                 Spacer(minLength: 0)
-                Image(image).accessibilityHidden(true)
+                Image(image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 246, height: 172, alignment: .bottom)
+                    .accessibilityHidden(true)
             }
             .frame(width: 278)
             .frame(minHeight: 232)

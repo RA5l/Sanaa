@@ -17,6 +17,7 @@ final class CategoriesViewModel {
     var queue: [String] = []
     var covers: [String: Data] = [:]
     var customPhotos: [String: [String: Data]] = [:]
+    private var customVideos: [String: [String: Data]] = [:]
     var error: String?
 
     var categories: [String] {
@@ -36,13 +37,14 @@ final class CategoriesViewModel {
         }
     }
 
-    func addCustom(_ name: String, photo: Data) {
+    func addCustom(_ name: String, photo: Data, video: Data? = nil) {
         if let category {
             guard !titles.contains(name) else {
                 error = "المهمة موجودة في هذا القسم"
                 return
             }
             customPhotos[category, default: [:]][name] = photo
+            if let video { customVideos[category, default: [:]][name] = video }
             selection.append(name)
         } else {
             guard !categories.contains(name) else {
@@ -61,13 +63,18 @@ final class CategoriesViewModel {
         return UIImage(named: asset)
     }
 
+    func video(for title: String) -> Data? {
+        guard let category else { return nil }
+        return customVideos[category]?[title]
+    }
+
     func saveCurrent(in store: DataStore) {
         guard let category, let title = queue.first,
               let photo = customPhotos[category]?[title] ?? image(for: title)?.pngData() else {
             error = "تعذر تحميل صورة المهمة"
             return
         }
-        store.addTask(title: title, photo: photo, categoryName: category)
+        store.addTask(title: title, photo: photo, video: video(for: title), categoryName: category)
         selection.removeAll { $0 == title }
         queue.removeFirst()
     }

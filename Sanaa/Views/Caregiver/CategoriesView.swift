@@ -39,8 +39,8 @@ struct CategoriesView: View {
             .foregroundStyle(Color(.ink))
             .tint(Color(.ink))
             .sheet(isPresented: $adding) {
-                CustomTaskSheet(isCategory: model.category == nil, learnerName: learnerName) {
-                    model.addCustom($0, photo: $1)
+                CustomTaskSheet(isCategory: model.category == nil, learnerName: learnerName) { name, photo, video in
+                    model.addCustom(name, photo: photo, video: video)
                 }
                 .multilineTextAlignment(.leading)
                 .environment(\.layoutDirection, .rightToLeft)
@@ -48,7 +48,8 @@ struct CategoriesView: View {
             }
             .sheet(isPresented: $configuring, onDismiss: { model.queue = [] }) {
                 if let title = model.queue.first, let category = model.category {
-                    AddTaskSheet(title: title, category: category, image: model.image(for: title)) {
+                    AddTaskSheet(title: title, category: category, image: model.image(for: title),
+                                 video: model.video(for: title)) {
                         model.saveCurrent(in: store)
                         if model.queue.isEmpty { configuring = false }
                     }

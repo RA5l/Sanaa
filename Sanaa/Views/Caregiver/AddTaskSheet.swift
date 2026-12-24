@@ -11,6 +11,7 @@ struct AddTaskSheet: View {
     let title: String
     let category: String
     let image: UIImage?
+    var video: Data? = nil
     let onSave: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -24,7 +25,9 @@ struct AddTaskSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     ZStack(alignment: .topLeading) {
                         Color(.accent).opacity(0.2)
-                        if let image {
+                        if let video {
+                            TaskVideoView(data: video)
+                        } else if let image {
                             Image(uiImage: image).resizable().scaledToFit()
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .glassEffect(.regular, in: .rect(cornerRadius: 26))
@@ -34,7 +37,8 @@ struct AddTaskSheet: View {
                             .padding(.horizontal, 12).padding(.vertical, 5)
                             .background(.white, in: Capsule()).padding(12)
                     }
-                    .frame(height: 182).clipShape(.rect(cornerRadius: 26))
+                    .frame(height: video == nil ? 182 : 220)
+                    .clipShape(.rect(cornerRadius: 26))
                     Text("كم مرة؟").font(.appCallout).opacity(0.75).padding(.top, 12)
                     VStack(spacing: 0) {
                         ForEach(["كل يوم", "أيام محددة", "اليوم فقط"], id: \.self) { option in

@@ -133,7 +133,9 @@ private struct YouthTaskCard: View {
             }
             .padding(.vertical, 10)
             Group {
-                if let data = item.photo, let image = UIImage(data: data) {
+                if let video = item.video {
+                    TaskVideoView(data: video)
+                } else if let data = item.photo, let image = UIImage(data: data) {
                     Image(uiImage: image).resizable().scaledToFit()
                 } else if let asset = TaskLibrary.images[item.title] {
                     Image(asset).resizable().scaledToFit()
