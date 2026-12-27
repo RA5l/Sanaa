@@ -4,6 +4,7 @@ import Accessibility
 struct RewardsView: View {
     @State private var viewModel: RewardsViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
 
     init(viewModel: RewardsViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -23,6 +24,7 @@ struct RewardsView: View {
                 .tint(.ink)
                 .sheet(isPresented: $viewModel.isSheetPresented, onDismiss: { viewModel.closeSheet() }) {
                     AddRewardSheet(viewModel: viewModel)
+                        .environment(\.layoutDirection, layoutDirection)
                 }
                 .sensoryFeedback(.success, trigger: viewModel.savedCount)
                 .onChange(of: viewModel.savedCount) {

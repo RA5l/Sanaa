@@ -28,7 +28,9 @@ struct CaregiverTabView: View {
             }
             Tab("tab.tasks", systemImage: "square.grid.2x2", value: CaregiverTab.tasks) {
                 NavigationStack {
-                    CategoriesView(store: container.store, learnerName: learnerName)
+                    CategoriesView(store: container.store, learnerName: learnerName) {
+                        tab = .routine
+                    }
                 }
             }
             Tab("tab.rewards", systemImage: "gift", value: CaregiverTab.rewards) {

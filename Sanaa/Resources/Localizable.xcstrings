@@ -654,6 +654,23 @@
         }
       }
     },
+    "link.error.unlink" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما قدرنا نلغي الربط، تأكد من الإنترنت وحاول مرة ثانية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't unlink. Check the internet and try again."
+          }
+        }
+      }
+    },
     "link.intro %@" : {
       "localizations" : {
         "ar" : {
@@ -719,6 +736,22 @@
         }
       }
     },
+    "link.linked.status %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الربط مع جوال %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked with %@'s phone"
+          }
+        }
+      }
+    },
     "link.once" : {
       "localizations" : {
         "ar" : {
@@ -752,7 +785,6 @@
       }
     },
     "link.send" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -828,6 +860,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sanaa opens and links by itself, then the tasks and rewards appear"
+          }
+        }
+      }
+    },
+    "link.unlink" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء الربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink phone"
+          }
+        }
+      }
+    },
+    "link.unlink.confirm" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء الربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink"
+          }
+        }
+      }
+    },
+    "link.unlink.message %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جوال %@ الحالي بيوقف يوصله الروتين والهدايا، وتقدر تربط جوال جديد بعدها"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@'s current phone will stop receiving the routine and gifts. You can link a new phone afterwards."
+          }
+        }
+      }
+    },
+    "link.unlink.title" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبي تلغي ربط الجوال؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink this phone?"
           }
         }
       }
@@ -1223,6 +1319,7 @@
       }
     },
     "reward.voice.play" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {

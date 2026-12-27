@@ -6,6 +6,7 @@ struct RoutineView: View {
     @State private var editMode: EditMode = .inactive
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
     @AppStorage("learnerName") private var learnerName = ""
     let onSetup: () -> Void
     let onLink: () -> Void
@@ -24,8 +25,23 @@ struct RoutineView: View {
                 .toolbar { toolbar }
                 .tint(.ink)
                 .environment(\.editMode, $editMode)
-                .sheet(isPresented: $viewModel.isBoxPickerPresented) { boxPicker }
-                .sheet(isPresented: $viewModel.isBoxAlertPresented) { boxRule }
+                .sheet(isPresented: $viewModel.isBoxPickerPresented, onDismiss: viewModel.finishBoxPicking) {
+                    boxPicker.environment(\.layoutDirection, layoutDirection)
+                }
+                .sheet(item: $viewModel.editingTask) { item in
+                    AddTaskSheet(
+                        title: item.title,
+                        category: item.categoryName,
+                        image: item.photo.flatMap { UIImage(data: $0) },
+                        video: item.video,
+                        initialRule: item.repeatRule,
+                        onSave: viewModel.updateRepeat
+                    )
+                    .presentationDragIndicator(.visible)
+                }
+                .sheet(isPresented: $viewModel.isBoxAlertPresented) {
+                    boxRule.environment(\.layoutDirection, layoutDirection)
+                }
                 .sensoryFeedback(.success, trigger: viewModel.addedBoxID)
                 .sensoryFeedback(.warning, trigger: viewModel.isBoxAlertPresented) { _, isPresented in isPresented }
                 .onChange(of: viewModel.addedBoxID) {
@@ -102,6 +118,7 @@ struct RoutineView: View {
             Section("routine.today") {
                 ForEach(viewModel.todayItems) { item in
                     row(item)
+                        .onTapGesture { if editMode.isEditing { viewModel.edit(item) } }
                         .moveDisabled(!editMode.isEditing || viewModel.isDone(item))
                         .deleteDisabled(!editMode.isEditing)
                         .listRowBackground(item.id == viewModel.addedBoxID ? Color.accent.opacity(0.2) : nil)
@@ -113,6 +130,7 @@ struct RoutineView: View {
                 Section {
                     ForEach(viewModel.upcomingItems) { item in
                         row(item)
+                            .onTapGesture { if editMode.isEditing { viewModel.edit(item) } }
                             .deleteDisabled(!editMode.isEditing)
                     }
                     .onDelete(perform: viewModel.deleteUpcoming)
@@ -188,7 +206,14 @@ struct RoutineView: View {
                     .font(.appFootnote)
                     .foregroundStyle(Color.secondaryInk)
             }
+            if editMode.isEditing {
+                Image(systemName: "pencil")
+                    .foregroundStyle(Color.secondaryInk)
+                    .transition(.opacity)
+                    .accessibilityHidden(true)
+            }
         }
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityValue(done ? Text("routine.done") : Text(""))
     }
@@ -292,7 +317,7 @@ struct RoutineView: View {
                     .font(.appBody)
                     .foregroundStyle(.ink)
                 Spacer()
-                Image(systemName: "plus.circle.fill")
+                Image(systemName: viewModel.editingBox?.rewardID == reward.id ? "checkmark.circle.fill" : "plus.circle.fill")
                     .font(.title3)
                     .foregroundStyle(Color.ink)
                     .accessibilityHidden(true)

@@ -118,33 +118,32 @@ struct AddRewardSheet: View {
     private var voiceCard: some View {
         if viewModel.draftMedia != nil {
             VStack(spacing: 14) {
-                HStack(spacing: 12) {
-                    Button {
-                        viewModel.playDraft()
-                    } label: {
-                        Image(systemName: "play.fill")
-                            .foregroundStyle(Color.accent)
-                            .frame(width: 40, height: 40)
+                TimelineView(.periodic(from: .now, by: 0.05)) { _ in
+                    let isPlaying = viewModel.isPlaying
+                    HStack(spacing: 12) {
+                        Button {
+                            viewModel.togglePlayDraft()
+                        } label: {
+                            Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                                .foregroundStyle(Color.accent)
+                                .frame(width: 40, height: 40)
+                                .contentTransition(.symbolEffect(.replace))
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.circle)
+                        .accessibilityLabel(Text(LocalizedStringKey(isPlaying ? "reward.voice.stop" : "reward.voice.play")))
+                        AudioWaveform(levels: viewModel.draftWaveform, progress: viewModel.playbackProgress, height: 26)
+                        if let duration = viewModel.draftDuration {
+                            Text(duration, format: .time(pattern: .minuteSecond))
+                                .font(.appFootnote)
+                                .monospacedDigit()
+                                .foregroundStyle(Color.secondaryInk)
+                        }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.circle)
-                    .accessibilityLabel(Text("reward.voice.play"))
-                    Image(systemName: "waveform")
-                        .resizable()
-                        .frame(height: 26)
-                        .frame(maxWidth: .infinity)
-                        .foregroundStyle(Color.ink)
-                        .accessibilityHidden(true)
-                    if let duration = viewModel.draftDuration {
-                        Text(duration, format: .time(pattern: .minuteSecond))
-                            .font(.appFootnote)
-                            .monospacedDigit()
-                            .foregroundStyle(Color.secondaryInk)
-                    }
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 12)
+                    .background(.white, in: Capsule())
                 }
-                .padding(.vertical, 8)
-                .padding(.horizontal, 12)
-                .background(.white, in: Capsule())
                 Button {
                     viewModel.discardMedia()
                 } label: {

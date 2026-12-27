@@ -10,6 +10,7 @@ import SwiftUI
 struct CategoriesView: View {
     var store: DataStore = .shared
     var learnerName = ""
+    var onFinished: () -> Void = {}
     @State private var model = CategoriesViewModel()
     @State private var adding = false
     @State private var configuring = false
@@ -49,7 +50,11 @@ struct CategoriesView: View {
                     AddTaskSheet(title: title, category: category, image: model.image(for: title),
                                  video: model.video(for: title)) { repeatRule in
                         model.saveCurrent(in: store, repeatRule: repeatRule)
-                        if model.queue.isEmpty { configuring = false }
+                        if model.queue.isEmpty {
+                            configuring = false
+                            model.category = nil
+                            onFinished()
+                        }
                     }
                     .id(title)
                     .presentationDragIndicator(.visible)

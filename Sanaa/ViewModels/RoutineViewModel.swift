@@ -21,6 +21,8 @@ final class RoutineViewModel {
     private(set) var addedBoxID: UUID?
     var isBoxPickerPresented = false
     var isBoxAlertPresented = false
+    var editingTask: RoutineItem?
+    private(set) var editingBox: RoutineItem?
 
     init(store: DataStore, now: @escaping () -> Date = { Date() }) {
         self.store = store
@@ -75,6 +77,26 @@ final class RoutineViewModel {
         return days.sorted { ($0 - first + 7) % 7 < ($1 - first + 7) % 7 }
     }
 
+    func edit(_ item: RoutineItem) {
+        if item.kind == .box {
+            editingBox = item
+            isBoxPickerPresented = true
+        } else {
+            editingTask = item
+        }
+    }
+
+    func updateRepeat(_ repeatRule: RepeatRule) {
+        guard let editingTask else { return }
+        store.updateRepeat(editingTask, repeatRule: repeatRule)
+        self.editingTask = nil
+        load()
+    }
+
+    func finishBoxPicking() {
+        editingBox = nil
+    }
+
     func requestBox() {
         guard RoutineRules.canAddBox(to: todayItems) else {
             isBoxAlertPresented = true
@@ -84,8 +106,14 @@ final class RoutineViewModel {
     }
 
     func addBox(with reward: Reward) {
-        store.addBox(rewardID: reward.id)
         isBoxPickerPresented = false
+        if let editingBox {
+            store.updateBox(editingBox, rewardID: reward.id)
+            self.editingBox = nil
+            load()
+            return
+        }
+        store.addBox(rewardID: reward.id)
         load()
         addedBoxID = todayItems.last { $0.kind == .box }?.id
     }

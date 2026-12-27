@@ -18,6 +18,7 @@ final class RewardsViewModel {
     var draftName = ""
     private(set) var draftMedia: Data?
     private(set) var draftDuration: Duration?
+    private(set) var draftWaveform: [Float] = []
     private(set) var recordingStartedAt: Date?
     var errorKey: String?
 
@@ -29,6 +30,10 @@ final class RewardsViewModel {
     var isEditing: Bool { editingReward != nil }
 
     var isRecording: Bool { recordingStartedAt != nil }
+
+    var isPlaying: Bool { media.isPlaying }
+
+    var playbackProgress: Double { media.playbackProgress }
 
     var isNameFull: Bool { draftName.count >= Self.maxNameLength }
 
@@ -64,6 +69,7 @@ final class RewardsViewModel {
         draftKind = kind
         draftMedia = nil
         draftDuration = nil
+        draftWaveform = []
     }
 
     func limitName() {
@@ -79,6 +85,7 @@ final class RewardsViewModel {
                 errorKey = "media.error.recording"
             } else {
                 draftDuration = .seconds(Date.now.timeIntervalSince(start))
+                updateWaveform()
             }
             return
         }
@@ -90,7 +97,11 @@ final class RewardsViewModel {
         }
     }
 
-    func playDraft() {
+    func togglePlayDraft() {
+        if media.isPlaying {
+            media.stopAudio()
+            return
+        }
         guard let draftMedia else { return }
         do {
             try media.playAudio(draftMedia)
@@ -103,6 +114,7 @@ final class RewardsViewModel {
         media.stopAudio()
         draftMedia = nil
         draftDuration = nil
+        draftWaveform = []
     }
 
     func setPhoto(_ data: Data) {
@@ -147,7 +159,16 @@ final class RewardsViewModel {
         draftName = reward?.name ?? ""
         draftMedia = reward?.media
         draftDuration = nil
+        updateWaveform()
         isSheetPresented = true
+    }
+
+    private func updateWaveform() {
+        guard draftKind == .voice, let draftMedia else {
+            draftWaveform = []
+            return
+        }
+        draftWaveform = media.waveform(of: draftMedia, bars: GiftViewModel.waveformBars)
     }
 
     private func stopRecordingIfNeeded() {

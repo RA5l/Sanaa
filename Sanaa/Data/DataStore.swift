@@ -59,6 +59,22 @@ final class DataStore {
         saveAndSync()
     }
 
+    func updateRepeat(_ item: RoutineItem, repeatRule: RepeatRule) {
+        item.repeatRule = repeatRule
+        touch(item)
+    }
+
+    func updateBox(_ item: RoutineItem, rewardID: UUID) {
+        item.rewardID = rewardID
+        touch(item)
+    }
+
+    private func touch(_ item: RoutineItem) {
+        item.updatedAt = Date()
+        item.needsUpload = true
+        saveAndSync()
+    }
+
     func removeTask(_ item: RoutineItem) {
         item.isRemoved = true
         item.updatedAt = Date()

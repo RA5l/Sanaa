@@ -30,6 +30,7 @@ struct LinkSheet: View {
                 }
         }
         .tint(navy)
+        .environment(\.layoutDirection, .rightToLeft)
     }
 
     private var content: some View {
@@ -77,7 +78,6 @@ struct LinkSheet: View {
         }
         .safeAreaInset(edge: .bottom) { buttons }
         .background(Color.white)
-        .environment(\.layoutDirection, .rightToLeft)
         .task { await viewModel.checkStatus() }
         .sheet(item: $viewModel.shareItem, onDismiss: {
             Task { await viewModel.checkStatus() }
@@ -96,28 +96,68 @@ struct LinkSheet: View {
 
     private var buttons: some View {
         VStack(spacing: 12) {
-            Button {
-                Task { await viewModel.sendInvitation() }
-            } label: {
-                Text(LocalizedStringKey(viewModel.isLinked ? "link.linked" : "link.send"))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(navy, in: Capsule())
+            if viewModel.isLinked {
+                Label {
+                    Text("link.linked.status \(learnerName)")
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill")
+                        .symbolEffect(.bounce, value: viewModel.isLinked)
+                }
+                .font(.appHeadline)
+                .foregroundStyle(Color.success)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .background(Color.success.opacity(0.12), in: Capsule())
+                .accessibilityElement(children: .combine)
+            } else {
+                Button {
+                    Task { await viewModel.sendInvitation() }
+                } label: {
+                    Text("link.send")
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(navy, in: Capsule())
+                }
+                .disabled(viewModel.isLoading)
             }
-            .disabled(viewModel.isLoading || viewModel.isLinked)
 
-            Button { dismiss() } label: {
-                Text("link.later")
-                    .foregroundStyle(navy)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .overlay(Capsule().stroke(.gray.opacity(0.5)))
-                    .contentShape(Capsule())
+            if viewModel.hasShare {
+                Button {
+                    viewModel.isUnlinkConfirmationPresented = true
+                } label: {
+                    Text("link.unlink")
+                        .foregroundStyle(Color.error)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .overlay(Capsule().stroke(Color.error.opacity(0.5)))
+                        .contentShape(Capsule())
+                }
+                .disabled(viewModel.isLoading)
+                .confirmationDialog("link.unlink.title", isPresented: $viewModel.isUnlinkConfirmationPresented, titleVisibility: .visible) {
+                    Button("link.unlink.confirm", role: .destructive) {
+                        Task { await viewModel.unlink() }
+                    }
+                    Button("common.cancel", role: .cancel) {}
+                } message: {
+                    Text("link.unlink.message \(learnerName)")
+                }
+            }
+
+            if !viewModel.isLinked {
+                Button { dismiss() } label: {
+                    Text("link.later")
+                        .foregroundStyle(navy)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .overlay(Capsule().stroke(.gray.opacity(0.5)))
+                        .contentShape(Capsule())
+                }
             }
         }
         .font(.appBody)
+        .buttonStyle(.plain)
         .padding(.horizontal, 32)
         .padding(.vertical, 12)
         .background(Color.white)
+        .animation(.smooth, value: viewModel.isLinked)
+        .animation(.smooth, value: viewModel.hasShare)
     }
 
     private func phone(_ title: LocalizedStringKey) -> some View {

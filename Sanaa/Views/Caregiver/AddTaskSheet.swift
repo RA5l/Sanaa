@@ -24,6 +24,7 @@ struct AddTaskSheet: View {
     let category: String
     let image: UIImage?
     var video: Data? = nil
+    var initialRule: RepeatRule? = nil
     let onSave: (RepeatRule) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -131,6 +132,17 @@ struct AddTaskSheet: View {
         }
         .tint(Color(.ink))
         .environment(\.layoutDirection, .rightToLeft)
+        .onAppear {
+            switch initialRule {
+            case .specificDays(let days)?:
+                frequency = .specificDays
+                selectedDays = days
+            case .todayOnly?:
+                frequency = .todayOnly
+            default:
+                break
+            }
+        }
     }
 }
 

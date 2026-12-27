@@ -47,6 +47,12 @@ final class CloudShareService {
         return saved
     }
 
+    /// Removes everyone from the family zone, so a new phone can be invited.
+    func deleteShare() async throws {
+        let id = CKRecord.ID(recordName: CKRecordNameZoneWideShare, zoneID: zoneID)
+        _ = try await database.modifyRecords(saving: [], deleting: [id])
+    }
+
     /// Runs on the learner's phone after tapping the link.
     func accept(_ metadata: CKShare.Metadata) async {
         do {

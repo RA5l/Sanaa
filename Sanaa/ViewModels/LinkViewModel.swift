@@ -19,6 +19,8 @@ struct ShareItem: Identifiable {
 final class LinkViewModel {
     private(set) var isLoading = false
     private(set) var isLinked = false
+    private(set) var hasShare = false
+    var isUnlinkConfirmationPresented = false
     var shareItem: ShareItem?
     var errorMessage: String?
 
@@ -29,11 +31,25 @@ final class LinkViewModel {
     func checkStatus() async {
         do {
             let share = try await service.existingShare()
+            hasShare = share != nil
             isLinked = share?.participants.contains {
                 $0.role != .owner && $0.acceptanceStatus == .accepted
             } ?? false
         } catch {
             print("Checking the link failed: \(error)")
+        }
+    }
+
+    func unlink() async {
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            try await service.deleteShare()
+            hasShare = false
+            isLinked = false
+        } catch {
+            print("Removing the link failed: \(error)")
+            errorMessage = "link.error.unlink"
         }
     }
 
