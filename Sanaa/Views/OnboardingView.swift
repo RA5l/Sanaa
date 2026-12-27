@@ -68,7 +68,10 @@ struct OnboardingView: View {
         .environment(\.locale, Locale(identifier: "ar_SA"))
         .preferredColorScheme(.light)
         .task {
-            await CloudSyncService.shared.sync()
+            while !Task.isCancelled {
+                await CloudSyncService.shared.sync()
+                try? await Task.sleep(for: .seconds(30))
+            }
         }
         .onChange(of: scenePhase) {
             if scenePhase == .active { Task { await CloudSyncService.shared.sync() } }

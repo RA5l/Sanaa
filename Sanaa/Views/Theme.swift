@@ -38,14 +38,6 @@ extension Color {
     static let cardBorder = Color(hex: 0xE5E5EA)
     static let fieldFill = Color(hex: 0xF2F2F7)
     static var secondaryInk: Color { Color.ink.opacity(0.6) }
-
-    static func category(_ name: String?) -> Color {
-        let palette: [UInt32] = [0x3B82F6, 0x16B364, 0x14B8C4, 0x8B5CF6, 0x8F6420, 0xFFC107]
-        guard let name, let index = TaskLibrary.categories.firstIndex(of: name), index < palette.count else {
-            return Color(hex: 0xFF5A36)
-        }
-        return Color(hex: palette[index])
-    }
 }
 
 enum Theme {

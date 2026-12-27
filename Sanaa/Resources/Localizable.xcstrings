@@ -1,5 +1,5 @@
 {
-  "sourceLanguage" : "en",
+  "sourceLanguage" : "ar",
   "strings" : {
     "" : {
 
@@ -11,12 +11,6 @@
             "state" : "translated",
             "value" : "كل يوم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every day"
-          }
         }
       }
     },
@@ -26,12 +20,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كم مرة؟"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How often?"
           }
         }
       }
@@ -43,12 +31,6 @@
             "state" : "translated",
             "value" : "أيام محددة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Specific days"
-          }
         }
       }
     },
@@ -58,12 +40,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اليوم فقط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today only"
           }
         }
       }
@@ -75,12 +51,6 @@
             "state" : "translated",
             "value" : "تنحذف لحالها بعد اليوم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removed automatically after today"
-          }
         }
       }
     },
@@ -91,12 +61,6 @@
             "state" : "translated",
             "value" : "سنع"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sanaa"
-          }
         }
       }
     },
@@ -106,12 +70,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حذف القسم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete category"
           }
         }
       }
@@ -124,12 +82,6 @@
             "state" : "translated",
             "value" : "القسم موجود مسبقًا"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This category already exists"
-          }
         }
       }
     },
@@ -140,12 +92,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذر تحميل صورة المهمة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't load the task image"
           }
         }
       }
@@ -158,12 +104,6 @@
             "state" : "translated",
             "value" : "المهمة موجودة في هذا القسم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This task is already in this category"
-          }
         }
       }
     },
@@ -173,12 +113,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تحتاج مرافق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Needs a companion"
           }
         }
       }
@@ -190,12 +124,6 @@
             "state" : "translated",
             "value" : "قسم جديد"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New category"
-          }
         }
       }
     },
@@ -205,12 +133,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مهمة جديدة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New task"
           }
         }
       }
@@ -222,12 +144,6 @@
             "state" : "translated",
             "value" : "اختر القسم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose a category"
-          }
         }
       }
     },
@@ -237,12 +153,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "رجوع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
           }
         }
       }
@@ -254,12 +164,6 @@
             "state" : "translated",
             "value" : "إلغاء"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
-          }
         }
       }
     },
@@ -270,12 +174,6 @@
             "state" : "translated",
             "value" : "إغلاق"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
-          }
         }
       }
     },
@@ -285,12 +183,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
           }
         }
       }
@@ -303,12 +195,6 @@
             "state" : "translated",
             "value" : "تعديل"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit"
-          }
         }
       }
     },
@@ -318,12 +204,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استمع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listen"
           }
         }
       }
@@ -335,12 +215,6 @@
             "state" : "translated",
             "value" : "التالي"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next"
-          }
         }
       }
     },
@@ -351,12 +225,6 @@
             "state" : "translated",
             "value" : "حسنًا"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
         }
       }
     },
@@ -366,12 +234,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حفظ"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
           }
         }
       }
@@ -384,12 +246,6 @@
             "state" : "translated",
             "value" : "أضف صورة أو فيديو"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a photo or video"
-          }
         }
       }
     },
@@ -401,12 +257,6 @@
             "state" : "translated",
             "value" : "أضف صورة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a photo"
-          }
         }
       }
     },
@@ -416,12 +266,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مهام خاصة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom tasks"
           }
         }
       }
@@ -434,12 +278,6 @@
             "state" : "translated",
             "value" : "الفيديو طويل، أقصى مدة ١٥ ثانية"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The video is too long, 15 seconds max"
-          }
         }
       }
     },
@@ -449,12 +287,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الاسم والصورة لازم، عشان %@ يعرف القسم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name and photo are required so %@ recognizes the category"
           }
         }
       }
@@ -466,12 +298,6 @@
             "state" : "translated",
             "value" : "الاسم والصورة لازم، عشان %@ يعرف المهمة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name and photo are required so %@ recognizes the task"
-          }
         }
       }
     },
@@ -481,12 +307,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الاسم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
           }
         }
       }
@@ -498,12 +318,6 @@
             "state" : "translated",
             "value" : "مثلًا: يسقي الزرع"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. Water the plants"
-          }
         }
       }
     },
@@ -514,12 +328,6 @@
             "state" : "translated",
             "value" : "أحسنت!"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Well done!"
-          }
         }
       }
     },
@@ -529,12 +337,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أحسنت يا %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Well done, %@!"
           }
         }
       }
@@ -547,12 +349,6 @@
             "state" : "translated",
             "value" : "ما فيه صندوق اليوم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No box today"
-          }
         }
       }
     },
@@ -562,12 +358,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الهدية بتوصل لما يرجع الإنترنت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your gift will arrive when the internet is back"
           }
         }
       }
@@ -579,12 +369,6 @@
             "state" : "translated",
             "value" : "افتح"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open"
-          }
         }
       }
     },
@@ -595,12 +379,6 @@
             "state" : "translated",
             "value" : "تنبيه"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notice"
-          }
         }
       }
     },
@@ -610,12 +388,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تنسخ الرابط، أرسله من الرسائل عشان يقبله جواله"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don't copy the link. Send it from Messages so their phone can accept it."
           }
         }
       }
@@ -628,12 +400,6 @@
             "state" : "translated",
             "value" : "سجّل دخولك في iCloud من الإعدادات"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in to iCloud from Settings"
-          }
         }
       }
     },
@@ -644,12 +410,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما قدرنا نجهز الدعوة، تأكد من الإنترنت وحاول مرة ثانية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We couldn't prepare the invitation. Check the internet and try again."
           }
         }
       }
@@ -662,12 +422,6 @@
             "state" : "translated",
             "value" : "ما قدرنا نلغي الربط، تأكد من الإنترنت وحاول مرة ثانية"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We couldn't unlink. Check the internet and try again."
-          }
         }
       }
     },
@@ -677,12 +431,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اربط جوال %@ عشان توصله المهام والمكافآت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Link %@'s phone so you can send tasks and rewards."
           }
         }
       }
@@ -694,12 +442,6 @@
             "state" : "translated",
             "value" : "الربط لاحقًا"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Link later"
-          }
         }
       }
     },
@@ -709,12 +451,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صاحب الرحلة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Journey owner"
           }
         }
       }
@@ -727,12 +463,6 @@
             "state" : "translated",
             "value" : "تم الربط ✓"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Linked ✓"
-          }
         }
       }
     },
@@ -742,12 +472,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم الربط مع جوال %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Linked with %@'s phone"
           }
         }
       }
@@ -759,12 +483,6 @@
             "state" : "translated",
             "value" : "الربط مرة وحدة بس"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You only link once"
-          }
         }
       }
     },
@@ -774,12 +492,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قبل ما ترسل: جوال %@ لازم يكون مسجّل دخول في iCloud، وفيه تطبيق سنع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Before sending: %@'s phone must be signed in to iCloud and have Sanaa installed."
           }
         }
       }
@@ -791,12 +503,6 @@
             "state" : "translated",
             "value" : "إرسال الدعوة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send invitation"
-          }
         }
       }
     },
@@ -806,12 +512,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اضغط «إرسال الدعوة» تحت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap \"Send invitation\" below"
           }
         }
       }
@@ -823,12 +523,6 @@
             "state" : "translated",
             "value" : "اختر الرسائل، ثم رقم أو إيميل %@ المسجّل في iCloud"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose Messages, then %@'s iCloud phone number or email"
-          }
         }
       }
     },
@@ -838,12 +532,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "من جوال %@: افتح الرسالة واضغط الرابط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On %@'s phone: open the message and tap the link"
           }
         }
       }
@@ -855,12 +543,6 @@
             "state" : "translated",
             "value" : "يفتح سنع ويتربط لحاله، وتطلع المهام والمكافآت"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sanaa opens and links by itself, then the tasks and rewards appear"
-          }
         }
       }
     },
@@ -870,12 +552,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إلغاء الربط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlink phone"
           }
         }
       }
@@ -887,12 +563,6 @@
             "state" : "translated",
             "value" : "إلغاء الربط"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlink"
-          }
         }
       }
     },
@@ -902,12 +572,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جوال %@ الحالي بيوقف يوصله الروتين والهدايا، وتقدر تربط جوال جديد بعدها"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@'s current phone will stop receiving the routine and gifts. You can link a new phone afterwards."
           }
         }
       }
@@ -919,12 +583,6 @@
             "state" : "translated",
             "value" : "تبي تلغي ربط الجوال؟"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlink this phone?"
-          }
         }
       }
     },
@@ -934,12 +592,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أنت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You"
           }
         }
       }
@@ -952,12 +604,6 @@
             "state" : "translated",
             "value" : "اسمح لسنع يستخدم المايك من الإعدادات"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow microphone access for Sanaa in Settings."
-          }
         }
       }
     },
@@ -969,12 +615,6 @@
             "state" : "translated",
             "value" : "ما اكتمل التسجيل، جرّب مرة ثانية"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recording didn't finish, try again."
-          }
         }
       }
     },
@@ -984,12 +624,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما قدرنا نضيف الملف"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't add the file"
           }
         }
       }
@@ -1002,12 +636,6 @@
             "state" : "translated",
             "value" : "ما قدرنا نفتح الملف"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This file can't be opened."
-          }
         }
       }
     },
@@ -1019,12 +647,6 @@
             "state" : "translated",
             "value" : "الفيديو لازم يكون دقيقة أو أقل"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The video must be one minute or less."
-          }
         }
       }
     },
@@ -1034,12 +656,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الاسم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
           }
         }
       }
@@ -1051,12 +667,6 @@
             "state" : "translated",
             "value" : "وش اسم صاحب الرحلة؟"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What's the journey owner's name?"
-          }
         }
       }
     },
@@ -1067,12 +677,6 @@
             "state" : "translated",
             "value" : "مين انت؟"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Who are you?"
-          }
         }
       }
     },
@@ -1082,12 +686,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خلصت %1$lld من %2$lld مهام"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %2$lld tasks done"
           }
         }
       }
@@ -1100,12 +698,6 @@
             "state" : "translated",
             "value" : "تعديل المكافأة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit gift"
-          }
         }
       }
     },
@@ -1116,24 +708,12 @@
             "state" : "translated",
             "value" : "الاسم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
-          }
         }
       }
     },
     "reward.name.count %lld %lld" : {
       "localizations" : {
         "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld/%2$lld"
-          }
-        },
-        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld/%2$lld"
@@ -1148,12 +728,6 @@
             "state" : "translated",
             "value" : "مثلًا: رسالة من أبوه"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. Message from dad"
-          }
         }
       }
     },
@@ -1165,12 +739,6 @@
             "state" : "translated",
             "value" : "تقديم مكافأة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Give a gift"
-          }
         }
       }
     },
@@ -1180,12 +748,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أضف صورة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a photo"
           }
         }
       }
@@ -1197,12 +759,6 @@
             "state" : "translated",
             "value" : "من الكاميرا أو الصور"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From the camera or photos"
-          }
         }
       }
     },
@@ -1212,12 +768,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "النوع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type"
           }
         }
       }
@@ -1229,12 +779,6 @@
             "state" : "translated",
             "value" : "صورة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo"
-          }
         }
       }
     },
@@ -1244,12 +788,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فيديو"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video"
           }
         }
       }
@@ -1261,12 +799,6 @@
             "state" : "translated",
             "value" : "صوت"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voice"
-          }
         }
       }
     },
@@ -1276,12 +808,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أضف فيديو"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a video"
           }
         }
       }
@@ -1293,12 +819,6 @@
             "state" : "translated",
             "value" : "دقيقة أو أقل"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One minute or less"
-          }
         }
       }
     },
@@ -1308,12 +828,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انضاف الفيديو"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Video added"
           }
         }
       }
@@ -1326,12 +840,6 @@
             "state" : "translated",
             "value" : "تشغيل"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play"
-          }
         }
       }
     },
@@ -1343,12 +851,6 @@
             "state" : "translated",
             "value" : "تسجيل"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Record"
-          }
         }
       }
     },
@@ -1359,12 +861,6 @@
             "state" : "translated",
             "value" : "جاري التسجيل…"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recording…"
-          }
         }
       }
     },
@@ -1374,12 +870,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إعادة التسجيل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Record again"
           }
         }
       }
@@ -1392,12 +882,6 @@
             "state" : "translated",
             "value" : "إيقاف"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stop"
-          }
         }
       }
     },
@@ -1407,12 +891,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سجّل رسالة بصوتك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Record a message in your voice"
           }
         }
       }
@@ -1424,12 +902,6 @@
             "state" : "translated",
             "value" : "اضغط وسجّل"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap to record"
-          }
         }
       }
     },
@@ -1439,12 +911,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إضافة هدية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add gift"
           }
         }
       }
@@ -1456,12 +922,6 @@
             "state" : "translated",
             "value" : "أضف رسالة صوتية أو صورة أو فيديو"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a voice message, a photo or a video."
-          }
         }
       }
     },
@@ -1471,12 +931,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما فيه هدايا للحين"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No gifts yet"
           }
         }
       }
@@ -1488,12 +942,6 @@
             "state" : "translated",
             "value" : "تختار وحدة منها لكل صندوق تحطه في الروتين"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pick one of them for each box you add to the routine."
-          }
         }
       }
     },
@@ -1503,12 +951,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "داخل الصندوق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inside the box"
           }
         }
       }
@@ -1520,12 +962,6 @@
             "state" : "translated",
             "value" : "انحفظت الهدية"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gift saved"
-          }
         }
       }
     },
@@ -1536,12 +972,6 @@
             "state" : "translated",
             "value" : "المكافآت"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rewards"
-          }
         }
       }
     },
@@ -1551,12 +981,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مقدم الرعاية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caregiver"
           }
         }
       }
@@ -1569,12 +993,6 @@
             "state" : "translated",
             "value" : "مين بيستخدم هالجوال؟"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Who uses this phone?"
-          }
         }
       }
     },
@@ -1584,12 +1002,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صاحب الرحلة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Journey owner"
           }
         }
       }
@@ -1601,12 +1013,6 @@
             "state" : "translated",
             "value" : "إضافة صندوق مفاجأة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add surprise box"
-          }
         }
       }
     },
@@ -1616,12 +1022,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صندوق مفاجأة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Surprise box"
           }
         }
       }
@@ -1633,12 +1033,6 @@
             "state" : "translated",
             "value" : "انضاف صندوق آخر الروتين"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Surprise box added to the end of the routine"
-          }
         }
       }
     },
@@ -1648,12 +1042,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أضف مهمة بين الصندوقين أول"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a task between the two boxes first."
           }
         }
       }
@@ -1665,12 +1053,6 @@
             "state" : "translated",
             "value" : "ما ينفع صندوقين ورا بعض"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Two boxes in a row"
-          }
         }
       }
     },
@@ -1680,12 +1062,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح %1$lld من %2$lld صندوق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opened %1$lld of %2$lld boxes"
           }
         }
       }
@@ -1697,12 +1073,6 @@
             "state" : "translated",
             "value" : "اختر هدية الصندوق"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose the box gift"
-          }
         }
       }
     },
@@ -1712,12 +1082,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خلصت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
           }
         }
       }
@@ -1729,12 +1093,6 @@
             "state" : "translated",
             "value" : "ابدأ بإضافة المهام من الأقسام ورتّبها حسب يومه"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start by adding tasks from the categories and arrange them by day."
-          }
         }
       }
     },
@@ -1744,12 +1102,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما فيه مهام لليوم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No tasks for today"
           }
         }
       }
@@ -1761,12 +1113,6 @@
             "state" : "translated",
             "value" : "ربط الجوال"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Link phone"
-          }
         }
       }
     },
@@ -1776,12 +1122,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ربط جوال صاحب الرحلة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Link Rashid's phone"
           }
         }
       }
@@ -1793,12 +1133,6 @@
             "state" : "translated",
             "value" : "أضف هدايا من تبويب المكافآت أول"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add gifts from the Rewards tab first."
-          }
         }
       }
     },
@@ -1809,12 +1143,6 @@
             "state" : "translated",
             "value" : "ما فيه هدايا"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No gifts yet"
-          }
         }
       }
     },
@@ -1824,12 +1152,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld من %2$lld مهام"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %2$lld tasks"
           }
         }
       }
@@ -1842,12 +1164,6 @@
             "state" : "translated",
             "value" : "من %lld مهام"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "of %lld tasks"
-          }
         }
       }
     },
@@ -1857,12 +1173,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إعداد الروتين"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set up routine"
           }
         }
       }
@@ -1874,12 +1184,6 @@
             "state" : "translated",
             "value" : "أيام محددة"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Specific days"
-          }
         }
       }
     },
@@ -1889,12 +1193,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تطلع في أيامها بس"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shown to Rashid on their days only"
           }
         }
       }
@@ -1906,12 +1204,6 @@
             "state" : "translated",
             "value" : "روتين %@"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@'s routine"
-          }
         }
       }
     },
@@ -1921,12 +1213,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مهام اليوم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today's tasks"
           }
         }
       }
@@ -1938,12 +1224,6 @@
             "state" : "translated",
             "value" : "اليوم فقط"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today only"
-          }
         }
       }
     },
@@ -1953,12 +1233,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المكافآت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rewards"
           }
         }
       }
@@ -1970,12 +1244,6 @@
             "state" : "translated",
             "value" : "الروتين"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Routine"
-          }
         }
       }
     },
@@ -1985,12 +1253,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المهام"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tasks"
           }
         }
       }
@@ -2003,12 +1265,6 @@
             "state" : "translated",
             "value" : "أحسنت! خلصت مهام اليوم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Well done! You finished today's tasks"
-          }
         }
       }
     },
@@ -2018,12 +1274,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خلصت"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
           }
         }
       }
@@ -2036,12 +1286,6 @@
             "state" : "translated",
             "value" : "لا توجد مهام اليوم"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No tasks today"
-          }
         }
       }
     },
@@ -2051,12 +1295,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الصورة غير متوفرة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Image not available"
           }
         }
       }
@@ -2068,12 +1306,6 @@
             "state" : "translated",
             "value" : "المهمة %1$lld من %2$lld"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Task %1$lld of %2$lld"
-          }
         }
       }
     },
@@ -2083,12 +1315,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "وصلتني الدعوة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I got the invitation"
           }
         }
       }
@@ -2100,12 +1326,6 @@
             "state" : "translated",
             "value" : "خلّهم يرسلون لك الرابط، وبعدين اضغط عليه"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask them to send you the link, then tap it"
-          }
         }
       }
     },
@@ -2116,12 +1336,6 @@
             "state" : "translated",
             "value" : "ما وصلت الدعوة للحين"
           }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The invitation hasn't arrived yet"
-          }
         }
       }
     },
@@ -2131,12 +1345,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ننتظر دعوة أهلك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for your family's invitation"
           }
         }
       }

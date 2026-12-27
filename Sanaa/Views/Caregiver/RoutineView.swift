@@ -174,7 +174,7 @@ struct RoutineView: View {
         return HStack(spacing: 10) {
             Image(systemName: isBox ? "gift" : "circle.fill")
                 .font(isBox ? .body : .system(size: 9))
-                .foregroundStyle(isBox ? Color.gift : Color.category(item.categoryName))
+                .foregroundStyle(isBox ? Color.gift : Color.ink.opacity(0.35))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Group {

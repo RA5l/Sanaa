@@ -21,7 +21,7 @@ final class DataStore {
         do {
             // .none: CloudSyncService does the syncing, not SwiftData.
             container = try ModelContainer(
-                for: RoutineItem.self, Completion.self, Reward.self,
+                for: RoutineItem.self, Completion.self, Reward.self, CustomCategory.self, CustomTask.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none))
         } catch {
             fatalError("Could not open the database: \(error)")
@@ -126,6 +126,44 @@ final class DataStore {
         reward.updatedAt = Date()
         reward.needsUpload = true
         saveAndSync()
+    }
+
+    // MARK: - Custom categories and tasks (stay on the caregiver's phone)
+
+    func customCategories() -> [CustomCategory] {
+        (try? context.fetch(FetchDescriptor<CustomCategory>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
+    }
+
+    func customTasks() -> [CustomTask] {
+        (try? context.fetch(FetchDescriptor<CustomTask>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
+    }
+
+    func addCustomCategory(name: String, photo: Data) {
+        context.insert(CustomCategory(name: name, photo: photo))
+        save()
+    }
+
+    func addCustomTask(category: String, title: String, photo: Data, video: Data?) {
+        context.insert(CustomTask(category: category, title: title, photo: photo, video: video))
+        save()
+    }
+
+    func removeCustomCategory(named name: String) {
+        customCategories().filter { $0.name == name }.forEach { context.delete($0) }
+        customTasks().filter { $0.category == name }.forEach { context.delete($0) }
+        save()
+    }
+
+    /// Used on the journey owner's phone after the caregiver unlinks it.
+    func removeSyncedData() {
+        try? context.delete(model: RoutineItem.self)
+        try? context.delete(model: Completion.self)
+        try? context.delete(model: Reward.self)
+        save()
+    }
+
+    private func save() {
+        do { try context.save() } catch { print("Saving failed: \(error)") }
     }
 
     private func saveAndSync() {

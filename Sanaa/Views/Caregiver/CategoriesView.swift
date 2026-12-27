@@ -17,8 +17,9 @@ struct CategoriesView: View {
 
     var body: some View {
         @Bindable var model = model
-        CategoryGrid(model: model) { adding = true }
+        CategoryGrid(model: model, store: store) { adding = true }
             .navigationTitle(Text("categories.title"))
+            .onAppear { model.load(from: store) }
             .navigationDestination(item: $model.category) { category in
                 TaskChoices(model: model) {
                     model.queue = model.selection
@@ -39,7 +40,7 @@ struct CategoriesView: View {
             .tint(Color(.ink))
             .sheet(isPresented: $adding) {
                 CustomTaskSheet(isCategory: model.category == nil, learnerName: learnerName) { name, photo, video in
-                    model.addCustom(name, photo: photo, video: video)
+                    model.addCustom(name, photo: photo, video: video, in: store)
                 }
                 .multilineTextAlignment(.leading)
                 .environment(\.layoutDirection, .rightToLeft)
@@ -85,6 +86,7 @@ extension View {
 
 private struct CategoryGrid: View {
     let model: CategoriesViewModel
+    let store: DataStore
     let add: () -> Void
     private let covers = [
         "مهام منزلية": "تجهيز سفرة الطعام", "الصحة والرياضة": "التنفس العميق",
@@ -102,7 +104,7 @@ private struct CategoryGrid: View {
                         .contextMenu {
                             if model.isCustom(name) {
                                 Button("categories.delete", systemImage: "trash", role: .destructive) {
-                                    withAnimation(.smooth) { model.removeCategory(name) }
+                                    withAnimation(.smooth) { model.removeCategory(name, in: store) }
                                 }
                             }
                         }

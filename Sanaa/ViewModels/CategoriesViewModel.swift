@@ -20,6 +20,16 @@ final class CategoriesViewModel {
     private var customVideos: [String: [String: Data]] = [:]
     var error: String?
 
+    func load(from store: DataStore) {
+        covers = Dictionary(store.customCategories().map { ($0.name, $0.photo ?? Data()) }, uniquingKeysWith: { first, _ in first })
+        customPhotos = [:]
+        customVideos = [:]
+        for task in store.customTasks() {
+            customPhotos[task.category, default: [:]][task.title] = task.photo ?? Data()
+            if let video = task.video { customVideos[task.category, default: [:]][task.title] = video }
+        }
+    }
+
     var categories: [String] {
         TaskLibrary.categories + covers.keys.sorted()
     }
@@ -33,8 +43,9 @@ final class CategoriesViewModel {
         covers[category] != nil
     }
 
-    func removeCategory(_ category: String) {
+    func removeCategory(_ category: String, in store: DataStore) {
         guard isCustom(category) else { return }
+        store.removeCustomCategory(named: category)
         covers[category] = nil
         customPhotos[category] = nil
         customVideos[category] = nil
@@ -48,7 +59,7 @@ final class CategoriesViewModel {
         }
     }
 
-    func addCustom(_ name: String, photo: Data, video: Data? = nil) {
+    func addCustom(_ name: String, photo: Data, video: Data? = nil, in store: DataStore) {
         if let category {
             guard !titles.contains(name) else {
                 error = "categories.error.taskExists"
@@ -56,6 +67,7 @@ final class CategoriesViewModel {
             }
             customPhotos[category, default: [:]][name] = photo
             if let video { customVideos[category, default: [:]][name] = video }
+            store.addCustomTask(category: category, title: name, photo: photo, video: video)
             selection.append(name)
         } else {
             guard !categories.contains(name) else {
@@ -63,6 +75,7 @@ final class CategoriesViewModel {
                 return
             }
             covers[name] = photo
+            store.addCustomCategory(name: name, photo: photo)
         }
     }
 

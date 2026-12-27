@@ -50,8 +50,17 @@ final class CloudSyncService {
             let database = share.container.sharedCloudDatabase
             let zones = try await database.allRecordZones()
             let zone = zones.first(where: { $0.zoneID.zoneName == share.zoneID.zoneName })
+            let wasLinked = UserDefaults.standard.bool(forKey: "isLinked")
             UserDefaults.standard.set(zone != nil, forKey: "isLinked")
-            guard let zone else { return nil }
+            guard let zone else {
+                // The caregiver unlinked this phone: clear its copy so a new link starts fresh.
+                if wasLinked {
+                    store.removeSyncedData()
+                    token = nil
+                    tokenZone = nil
+                }
+                return nil
+            }
             return (database, zone.zoneID)
         default:
             return nil
