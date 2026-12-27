@@ -13,19 +13,16 @@ struct CategoriesView: View {
     @State private var model = CategoriesViewModel()
     @State private var adding = false
     @State private var configuring = false
-    @Environment(\.locale) private var locale
 
     var body: some View {
         @Bindable var model = model
         CategoryGrid(model: model) { adding = true }
-            .padding(.horizontal, 30)
-            .taskNavigationTitle(String(localized: "categories.title", bundle: locale.bundle))
+            .navigationTitle(Text("categories.title"))
             .navigationDestination(item: $model.category) { category in
                 TaskChoices(model: model) {
                     model.queue = model.selection
                     configuring = true
                 }
-                .padding(.horizontal, 30)
                 .taskNavigationTitle(category)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -72,8 +69,8 @@ extension View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text(title)
-                        .font(.headline)
+                    Text(verbatim: title)
+                        .font(.appHeadline)
                         .foregroundStyle(Color(.ink))
                 }
             }
@@ -89,146 +86,135 @@ private struct CategoryGrid: View {
         "العناية الشخصية": "تسريح الشعر", "المهارات الاجتماعية": "إلقاء السلام والرد عليه",
         "الدينية": "قراءة القرآن أو الاستماع إلى القرآن", "الضيافة": "تقديم التمر"
     ]
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+            LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(model.categories, id: \.self) { name in
-                    Button { model.category = name } label: {
-                        VStack(spacing: 2) {
-                            if let data = model.covers[name], let cover = UIImage(data: data) {
-                                Image(uiImage: cover).resizable().scaledToFit()
-                            } else if let title = covers[name], let asset = TaskLibrary.images[title] {
-                                Image(asset).resizable().scaledToFit()
+                    Button { model.category = name } label: { card(name) }
+                        .accessibilityLabel(Text(verbatim: name))
+                        .contextMenu {
+                            if model.isCustom(name) {
+                                Button("categories.delete", systemImage: "trash", role: .destructive) {
+                                    withAnimation(.smooth) { model.removeCategory(name) }
+                                }
                             }
-                            Text(name).font(.readex(14, .bold)).multilineTextAlignment(.center)
-                        }
-                        .padding(10)
-                        .frame(maxWidth: .infinity)
-                        .frame(minHeight: 150)
-                        .background(Color(.brandPrimary), in: .rect(cornerRadius: 32))
-                        .overlay { RoundedRectangle(cornerRadius: 32).stroke(Color(.border)) }
-                    }
-                    .accessibilityLabel(name)
-                }
-                Color.clear.gridCellUnsizedAxes(.vertical)
-                Button(action: add) {
-                    Image(systemName: "plus").font(.system(size: 48, weight: .light))
-                        .frame(maxWidth: .infinity).frame(height: 150)
-                        .background(Color(.systemGray6), in: .rect(cornerRadius: 32))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 32)
-                                .stroke(Color(.border), style: StrokeStyle(dash: [10, 8]))
                         }
                 }
-                .accessibilityLabel(Text("categories.newCategory"))
+                Button(action: add) { addCard }
+                    .accessibilityLabel(Text("categories.newCategory"))
             }
             .buttonStyle(.plain)
-            .padding(2)
-            .frame(maxWidth: 324)
-            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func card(_ name: String) -> some View {
+        VStack(spacing: 10) {
+            cover(name)
+                .frame(maxWidth: .infinity)
+                .frame(height: 110)
+            Text(verbatim: name)
+                .font(.appHeadline)
+                .foregroundStyle(.ink)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color.brandPrimary, in: .rect(cornerRadius: 20))
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 20))
+    }
+
+    @ViewBuilder
+    private func cover(_ name: String) -> some View {
+        if let data = model.covers[name], let image = UIImage(data: data) {
+            Image(uiImage: image).resizable().scaledToFit().padding(8)
+        } else if let title = covers[name], let asset = TaskLibrary.images[title] {
+            Image(asset).resizable().scaledToFit().padding(8)
+        } else {
+            Image(systemName: "square.grid.2x2")
+                .font(.largeTitle)
+                .foregroundStyle(Color.ink)
+        }
+    }
+
+    private var addCard: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "plus")
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 52, height: 52)
+                .background(Color.ink, in: Circle())
+            Text("categories.newCategory")
+                .font(.appHeadline)
+                .foregroundStyle(.ink)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(minHeight: 160)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .overlay {
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(Color.ink.opacity(0.25), style: StrokeStyle(lineWidth: 1.5, dash: [8, 6]))
         }
     }
 }
-private struct TaskChoices: View {
 
+private struct TaskChoices: View {
     let model: CategoriesViewModel
     let next: () -> Void
 
     var body: some View {
-
-        ScrollView {
-
-            VStack(spacing: 8) {
-
+        List {
+            Section {
                 ForEach(model.titles, id: \.self) { title in
-
                     let checked = model.selection.contains(title)
-
                     Button {
-
                         model.toggle(title)
-
                     } label: {
-
                         HStack(spacing: 12) {
-
-                            Image(
-                                systemName: checked
-                                    ? "checkmark.square.fill"
-                                    : "square"
-                            )
-                            .font(.title2)
-
-                            Text(title)
-                                .font(.readex(20, .medium))
-
+                            Image(systemName: checked ? "checkmark.square.fill" : "square")
+                                .font(.title2)
+                                .foregroundStyle(checked ? Color.ink : Color.secondaryInk)
+                                .contentTransition(.symbolEffect(.replace))
+                            Text(verbatim: title)
+                                .font(.appBody)
+                                .foregroundStyle(.ink)
                             Spacer()
-
                             if title == "صب القهوة" {
-
                                 Text("categories.needsCompanion")
-                                    .font(.appFootnote)
-                                    .foregroundStyle(.brown)
+                                    .font(.appCaption)
+                                    .foregroundStyle(Color.gift)
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Color.accent.opacity(0.25), in: Capsule())
                             }
                         }
-                        .padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity)
-                        .frame(minHeight: 48)
-                        .contentShape(Rectangle())
-                        .overlay {
-
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(.gray.opacity(0.25))
-                        }
                     }
-                    .accessibilityAddTraits(
-                        checked ? .isSelected : []
-                    )
+                    .accessibilityAddTraits(checked ? .isSelected : [])
                 }
             }
-            .padding(10)
-            .frame(maxWidth: .infinity)
-            .overlay {
-
-                RoundedRectangle(cornerRadius: 26)
-                    .stroke(.gray.opacity(0.2))
-            }
-            .padding(1)
         }
-
-        // MARK: - Next Button
-
-        Button(action: next) {
-
-            Text("common.next")
-                .font(.appHeadline)
-                .foregroundStyle(.white)
-                .frame(width: 190, height: 46)
-                .background(
-                    Color(.ink),
-                    in: .rect(cornerRadius: 14)
-                )
+        .sensoryFeedback(.selection, trigger: model.selection)
+        .safeAreaInset(edge: .bottom) {
+            PrimaryButton("common.next", action: next)
+                .disabled(model.selection.isEmpty)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 8)
+                .background(.bar)
         }
-        .disabled(model.selection.isEmpty)
-        .opacity(model.selection.isEmpty ? 0.45 : 1)
-        .frame(maxWidth: .infinity)
-        .padding(.bottom)
     }
 }
 
 #Preview {
-    @Previewable @State var path = ["categories"]
-    @Previewable @State var store = DataStore(inMemory: true)
-
-    // Simulate the parent route so iOS supplies its native back button.
-    NavigationStack(path: $path) {
-        NavigationLink("categories.title", value: "categories")
-            .navigationTitle("tab.routine")
-            .navigationDestination(for: String.self) { _ in
-                CategoriesView(store: store)
-            }
+    let _ = Theme.applyAppearance()
+    NavigationStack {
+        CategoriesView(store: DataStore(inMemory: true))
     }
-    .tint(Color(.ink))
-    .environment(\.layoutDirection, .rightToLeft)
+    .tint(.ink)
+    .arabicPreview()
 }

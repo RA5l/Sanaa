@@ -29,6 +29,17 @@ final class CategoriesViewModel {
         return (TaskLibrary.titles[category] ?? []) + (customPhotos[category] ?? [:]).keys.sorted()
     }
 
+    func isCustom(_ category: String) -> Bool {
+        covers[category] != nil
+    }
+
+    func removeCategory(_ category: String) {
+        guard isCustom(category) else { return }
+        covers[category] = nil
+        customPhotos[category] = nil
+        customVideos[category] = nil
+    }
+
     func toggle(_ title: String) {
         if selection.contains(title) {
             selection.removeAll { $0 == title }
