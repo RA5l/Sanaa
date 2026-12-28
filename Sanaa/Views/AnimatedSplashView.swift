@@ -34,7 +34,7 @@ struct AnimatedSplashView: View {
                     Image(uiImage: person)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 160, height: 177)
+                        .frame(width: 160, height: 177, alignment: .bottom)
                         .frame(width: 202, height: 195, alignment: .bottom)
                         .offset(y: showName ? -195 : 0)
                 }
