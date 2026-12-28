@@ -22,7 +22,7 @@ struct CategoriesView: View {
             .onAppear { model.load(from: store) }
             .navigationDestination(item: $model.category) { category in
                 TaskChoices(model: model) {
-                    model.queue = model.selection
+                    model.startConfiguring()
                     configuring = true
                 }
                 .taskNavigationTitle(category)
@@ -49,7 +49,8 @@ struct CategoriesView: View {
             .sheet(isPresented: $configuring, onDismiss: { model.queue = [] }) {
                 if let title = model.queue.first, let category = model.category {
                     AddTaskSheet(title: title, category: category, image: model.image(for: title),
-                                 video: model.video(for: title)) { repeatRule in
+                                 video: model.video(for: title),
+                                 step: model.step) { repeatRule in
                         model.saveCurrent(in: store, repeatRule: repeatRule)
                         if model.queue.isEmpty {
                             configuring = false
@@ -179,12 +180,13 @@ private struct TaskChoices: View {
         List {
             Section {
                 ForEach(model.titles, id: \.self) { title in
-                    let checked = model.selection.contains(title)
+                    let order = model.selection.firstIndex(of: title).map { $0 + 1 }
+                    let checked = order != nil
                     Button {
                         model.toggle(title)
                     } label: {
                         HStack(spacing: 12) {
-                            Image(systemName: checked ? "checkmark.square.fill" : "square")
+                            Image(systemName: order.map { "\($0).circle.fill" } ?? "circle")
                                 .font(.title2)
                                 .foregroundStyle(checked ? Color.ink : Color.secondaryInk)
                                 .contentTransition(.symbolEffect(.replace))
@@ -203,7 +205,11 @@ private struct TaskChoices: View {
                         }
                     }
                     .accessibilityAddTraits(checked ? .isSelected : [])
+                    .accessibilityValue(order.map { Text("categories.order \($0)") } ?? Text(verbatim: ""))
                 }
+            } footer: {
+                Text("categories.orderHint")
+                    .font(.appFootnote)
             }
         }
         .sensoryFeedback(.selection, trigger: model.selection)
@@ -217,6 +223,7 @@ private struct TaskChoices: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let _ = Theme.applyAppearance()
     NavigationStack {
@@ -225,3 +232,4 @@ private struct TaskChoices: View {
     .tint(.ink)
     .arabicPreview()
 }
+#endif

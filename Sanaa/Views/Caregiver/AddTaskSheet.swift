@@ -25,12 +25,15 @@ struct AddTaskSheet: View {
     let image: UIImage?
     var video: Data? = nil
     var initialRule: RepeatRule? = nil
+    /// Which of the chosen tasks this is, when several were picked together.
+    var step: (current: Int, total: Int)? = nil
     let onSave: (RepeatRule) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var frequency = Frequency.daily
     @State private var selectedDays: Set<Int> = []
+    @State private var hasArrived = false
     private let weekdays = [7, 1, 2, 3, 4, 5, 6]
 
     private var repeatRule: RepeatRule? {
@@ -54,6 +57,24 @@ struct AddTaskSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if let step {
+                        HStack(spacing: 6) {
+                            ForEach(1...step.total, id: \.self) { number in
+                                let filled = number < step.current || (number == step.current && hasArrived)
+                                Image(systemName: filled ? "\(number).circle.fill" : "\(number).circle")
+                                    .font(.title2)
+                                    .foregroundStyle(Color(.ink))
+                                    .contentTransition(.symbolEffect(.replace))
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("addTask.step \(step.current) \(step.total)"))
+                        .task {
+                            try? await Task.sleep(for: .milliseconds(250))
+                            withAnimation(.smooth) { hasArrived = true }
+                        }
+                    }
                     ZStack(alignment: .topLeading) {
                         Color(.accent).opacity(0.2)
                         if let video {
@@ -146,9 +167,11 @@ struct AddTaskSheet: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let category = TaskLibrary.categories[5]
     AddTaskSheet(title: TaskLibrary.titles[category]?[2] ?? "", category: category,
                  image: UIImage(named: "taskHospitality3")) { _ in }
         .arabicPreview()
 }
+#endif

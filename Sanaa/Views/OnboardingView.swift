@@ -71,7 +71,7 @@ struct OnboardingView: View {
         .task {
             while !Task.isCancelled {
                 await CloudSyncService.shared.sync()
-                try? await Task.sleep(for: .seconds(30))
+                try? await Task.sleep(for: .seconds(5))
             }
         }
         .onChange(of: scenePhase) {
@@ -128,14 +128,19 @@ struct OnboardingView: View {
     private var nameEntry: some View {
         VStack(spacing: 24) {
             Spacer()
-            Image("RoleLearner")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 200, height: 150, alignment: .bottom)
-                .padding(.top, 20)
-                .frame(width: 240, height: 180)
-                .background(beige, in: .rect(cornerRadius: 32))
-                .accessibilityHidden(true)
+            ZStack(alignment: .bottomTrailing) {
+                Image(systemName: "person.fill")
+                    .font(.system(size: 64))
+                    .foregroundStyle(navy)
+                    .frame(width: 160, height: 160)
+                    .background(Color.brandPrimary, in: Circle())
+                Image(systemName: "pencil")
+                    .font(.title3.bold())
+                    .foregroundStyle(navy)
+                    .frame(width: 52, height: 52)
+                    .background(Color.accent, in: Circle())
+            }
+            .accessibilityHidden(true)
             VStack(spacing: 8) {
                 Text("onboarding.namePrompt")
                     .font(.appTitle)

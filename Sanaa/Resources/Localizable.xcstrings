@@ -32,6 +32,17 @@
         }
       }
     },
+    "addTask.step %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المهمة %1$lld من %2$lld"
+          }
+        }
+      }
+    },
     "addTask.todayOnly" : {
       "localizations" : {
         "ar" : {
@@ -131,6 +142,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مهمة جديدة"
+          }
+        }
+      }
+    },
+    "categories.order %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رقم %lld"
+          }
+        }
+      }
+    },
+    "categories.orderHint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رقّمنا المهام بترتيب اختيارك، وراح نضبط كل وحدة لحالها"
           }
         }
       }
@@ -654,7 +687,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ فتح الصندوق 🎁 %2$@"
+            "value" : "%1$@ فتح صندوق الهدية 🎁 %2$@"
           }
         }
       }
@@ -710,6 +743,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عندك مهمة جديدة ✨"
+          }
+        }
+      }
+    },
+    "notify.progress %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلّص %1$lld من %2$lld مهام اليوم"
           }
         }
       }

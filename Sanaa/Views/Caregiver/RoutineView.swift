@@ -53,6 +53,9 @@ struct RoutineView: View {
                     AccessibilityNotification.Announcement(String(localized: "routine.boxAdded")).post()
                 }
                 .onAppear { viewModel.load() }
+                .onReceive(NotificationCenter.default.publisher(for: .sanaaDidSync)) { _ in
+                    withAnimation(.smooth) { viewModel.load() }
+                }
         }
     }
 

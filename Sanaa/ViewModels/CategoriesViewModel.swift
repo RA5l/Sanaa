@@ -15,6 +15,7 @@ final class CategoriesViewModel {
     var category: String?
     var selection: [String] = []
     var queue: [String] = []
+    private(set) var queueTotal = 0
     var covers: [String: Data] = [:]
     var customPhotos: [String: [String: Data]] = [:]
     private var customVideos: [String: [String: Data]] = [:]
@@ -90,6 +91,17 @@ final class CategoriesViewModel {
     func video(for title: String) -> Data? {
         guard let category else { return nil }
         return customVideos[category]?[title]
+    }
+
+    func startConfiguring() {
+        queue = selection
+        queueTotal = selection.count
+    }
+
+    /// Which chosen task is open now, counted from 1.
+    var step: (current: Int, total: Int)? {
+        guard queueTotal > 1, !queue.isEmpty else { return nil }
+        return (queueTotal - queue.count + 1, queueTotal)
     }
 
     func saveCurrent(in store: DataStore, repeatRule: RepeatRule) {

@@ -68,6 +68,7 @@ final class CloudShareService {
 
 extension Notification.Name {
     static let sanaaShareAccepted = Notification.Name("sanaaShareAccepted")
+    static let sanaaDidSync = Notification.Name("sanaaDidSync")
 }
 
 // MARK: - iOS tells these two classes that a link was tapped
@@ -79,9 +80,15 @@ final class SanaaAppDelegate: NSObject, UIApplicationDelegate {
         return true
     }
 
-    // iCloud sends a silent push when the other phone changes something.
     func application(_ application: UIApplication,
-                     didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
+                     didFailToRegisterForRemoteNotificationsWithDeviceToken error: Error) {
+        print("Push registration failed: \(error)")
+    }
+
+    // iCloud sends a silent push when the other phone changes something.
+    nonisolated func application(_ application: UIApplication,
+                                 didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
+        print("Push received")
         await NotificationService.shared.handleRemoteNotification()
         return .newData
     }

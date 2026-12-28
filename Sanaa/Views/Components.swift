@@ -157,15 +157,18 @@ final class ConfettiHostView: UIView {
             context.fill(CGRect(origin: .zero, size: size))
         }.cgImage
         cell.color = color.cgColor
+        // Starts slow at the top, then gravity pulls it down faster, like real paper.
         cell.birthRate = 8
-        cell.lifetime = 7
-        cell.velocity = 160
-        cell.velocityRange = 60
+        cell.lifetime = 5
+        cell.velocity = 40
+        cell.velocityRange = 30
         cell.emissionLongitude = .pi
-        cell.emissionRange = .pi / 5
-        cell.yAcceleration = 90
-        cell.spin = 3
-        cell.spinRange = 5
+        cell.emissionRange = .pi / 4
+        cell.yAcceleration = 420
+        cell.xAcceleration = 0
+        cell.spin = 4
+        cell.spinRange = 6
+        cell.scale = 1
         cell.scaleRange = 0.4
         return cell
     }

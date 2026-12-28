@@ -126,6 +126,12 @@ private struct TaskProgress: View {
 private struct DayState: View {
     let isEmpty: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("celebratedDay") private var celebratedDay = ""
+
+    private var today: String { RoutineRules.dayKey(for: .now) }
+    /// The party plays once. After leaving the app, the page stays calm.
+    private var isCelebrating: Bool { !isEmpty && celebratedDay != today }
 
     var body: some View {
         VStack(spacing: 28) {
@@ -136,7 +142,7 @@ private struct DayState: View {
                         .symbolEffect(.breathe)
                 } else {
                     Image(systemName: "party.popper.fill")
-                        .symbolEffect(.wiggle, options: .repeat(.periodic(delay: 0.8)))
+                        .symbolEffect(.wiggle, options: .repeat(.periodic(delay: 0.8)), isActive: isCelebrating)
                 }
             }
             .font(.system(size: 110))
@@ -150,8 +156,11 @@ private struct DayState: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+        .onChange(of: scenePhase) {
+            if scenePhase == .background, !isEmpty { celebratedDay = today }
+        }
         .overlay {
-            if !isEmpty && !reduceMotion {
+            if isCelebrating && !reduceMotion {
                 ConfettiView()
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)

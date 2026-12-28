@@ -69,7 +69,7 @@ struct AnimatedSplashView: View {
             dropY = -22
             showName = true
         }
-        await wait(0.3)
+        await wait(0.1)
 
         // 4. Land softly, then go to the next page
         withAnimation(.spring(duration: 0.6, bounce: 0.3)) { dropY = 0 }

@@ -17,6 +17,9 @@ final class CloudSyncService {
     private var tokenZone: CKRecordZone.ID?
     private var isSyncing = false
     private var syncAgain = false
+    private var newCompletions: [Completion] = []
+    private var newItems: [RoutineItem] = []
+    private var isZoneReady = false
 
     private var store: DataStore { DataStore.shared }
     private var share: CloudShareService { CloudShareService.shared }
@@ -45,7 +48,10 @@ final class CloudSyncService {
         switch UserDefaults.standard.string(forKey: "userRole") {
         case "caregiver":
             let database = share.container.privateCloudDatabase
-            _ = try await database.modifyRecordZones(saving: [CKRecordZone(zoneID: share.zoneID)], deleting: [])
+            if !isZoneReady {
+                _ = try await database.modifyRecordZones(saving: [CKRecordZone(zoneID: share.zoneID)], deleting: [])
+                isZoneReady = true
+            }
             return (database, share.zoneID)
         case "learner":
             let database = share.container.sharedCloudDatabase
@@ -56,6 +62,7 @@ final class CloudSyncService {
             guard let zone else {
                 // The caregiver unlinked this phone: clear its copy so a new link starts fresh.
                 if wasLinked {
+                    UserDefaults.standard.set(false, forKey: "hasLocalCopy")
                     store.removeSyncedData()
                     token = nil
                     tokenZone = nil
@@ -68,45 +75,32 @@ final class CloudSyncService {
         }
     }
 
-    /// Silent pushes keep both phones in sync. The caregiver also gets an alert
-    /// when a task is done or a box is opened.
+    /// A silent push wakes the other phone so it syncs right away.
     private func ensureSubscriptions(in database: CKDatabase, zone: CKRecordZone.ID) async {
         guard let role = UserDefaults.standard.string(forKey: "userRole") else { return }
-        let key = "subscriptions.v1.\(role).\(zone.ownerName)"
+        let key = "subscriptions.v3.\(role).\(zone.ownerName)"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
 
         let silent = CKSubscription.NotificationInfo()
         silent.shouldSendContentAvailable = true
         let changes = CKDatabaseSubscription(subscriptionID: "\(role)-changes")
         changes.notificationInfo = silent
-        var subscriptions: [CKSubscription] = [changes]
-        if role == "caregiver" {
-            subscriptions.append(completionAlert(id: "task-done", kind: "task",
-                                                 key: "notify.taskDone %@ %@", field: "title", zone: zone))
-            subscriptions.append(completionAlert(id: "box-opened", kind: "box",
-                                                 key: "notify.boxOpened %@ %@", field: "rewardName", zone: zone))
-        }
+        let subscriptions: [CKSubscription] = [changes]
+
         do {
-            _ = try await database.modifySubscriptions(saving: subscriptions, deleting: [])
-            UserDefaults.standard.set(true, forKey: key)
+            let result = try await database.modifySubscriptions(
+                saving: subscriptions, deleting: ["task-done", "box-opened", "completion-alert"])
+            var allSaved = true
+            for (id, outcome) in result.saveResults {
+                if case .failure(let error) = outcome {
+                    allSaved = false
+                    print("Subscription \(id) failed: \(error)")
+                }
+            }
+            if allSaved { UserDefaults.standard.set(true, forKey: key) }
         } catch {
             print("Saving subscriptions failed: \(error)")
         }
-    }
-
-    private func completionAlert(id: String, kind: String, key: String, field: String,
-                                 zone: CKRecordZone.ID) -> CKQuerySubscription {
-        let subscription = CKQuerySubscription(
-            recordType: "Completion", predicate: NSPredicate(format: "kind == %@", kind),
-            subscriptionID: id, options: [.firesOnRecordCreation])
-        subscription.zoneID = zone
-        let info = CKSubscription.NotificationInfo()
-        info.alertLocalizationKey = key
-        info.alertLocalizationArgs = ["learnerName", field]
-        info.soundName = "default"
-        info.shouldSendContentAvailable = true
-        subscription.notificationInfo = info
-        return subscription
     }
 
     private func upload(to database: CKDatabase, zone: CKRecordZone.ID) async throws {
@@ -115,8 +109,6 @@ final class CloudSyncService {
         let items = store.items().filter(\.needsUpload)
         let done = store.completions().filter(\.needsUpload)
         let rewards = store.allRewards().filter(\.needsUpload)
-        let allItems = Dictionary(store.items().map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let rewardNames = Dictionary(store.allRewards().map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         let defaults = UserDefaults.standard
         let sendsSettings = defaults.string(forKey: "userRole") == "caregiver"
             && defaults.bool(forKey: NotificationService.Keys.settingsNeedUpload)
@@ -155,12 +147,6 @@ final class CloudSyncService {
             record["itemID"] = completion.itemID.uuidString
             record["date"] = completion.date
             record["rewardID"] = completion.rewardID?.uuidString
-            // Read by the caregiver's notification, not by the app.
-            let item = allItems[completion.itemID]
-            record["title"] = item?.title
-            record["kind"] = item?.kind.rawValue
-            record["rewardName"] = completion.rewardID.flatMap { rewardNames[$0] }
-            record["learnerName"] = defaults.string(forKey: "learnerName")
             records.append(record)
         }
         if sendsSettings {
@@ -214,8 +200,23 @@ final class CloudSyncService {
     private func download(from database: CKDatabase, zone: CKRecordZone.ID) async throws {
         if tokenZone != zone { token = nil; tokenZone = zone }
         var more = true
+        var received = false
+        newCompletions = []
+        newItems = []
+        let hasLocalCopy = UserDefaults.standard.bool(forKey: "hasLocalCopy")
+        defer {
+            UserDefaults.standard.set(true, forKey: "hasLocalCopy")
+            print("Sync received \(newItems.count) new tasks, \(newCompletions.count) new completions")
+            if received { NotificationCenter.default.post(name: .sanaaDidSync, object: nil) }
+            switch UserDefaults.standard.string(forKey: "userRole") {
+            case "caregiver": NotificationService.shared.announceCompletions(newCompletions)
+            case "learner" where hasLocalCopy: NotificationService.shared.announceNewTasks(newItems)
+            default: break
+            }
+        }
         while more {
             let changes = try await database.recordZoneChanges(inZoneWith: zone, since: token)
+            if !changes.modificationResultsByID.isEmpty { received = true }
             for (_, result) in changes.modificationResultsByID {
                 apply(try result.get().record)
             }
@@ -223,6 +224,11 @@ final class CloudSyncService {
             token = changes.changeToken
             more = changes.moreComing
         }
+    }
+
+    /// Only changes from the last hour are announced, so a fresh install stays quiet.
+    private func isRecent(_ record: CKRecord) -> Bool {
+        (record.creationDate ?? .now).timeIntervalSinceNow > -3600
     }
 
     private func apply(_ record: CKRecord) {
@@ -253,7 +259,10 @@ final class CloudSyncService {
                 item.video = try? Data(contentsOf: url)
             }
             item.needsUpload = false
-            if existing == nil { store.context.insert(item) }
+            if existing == nil {
+                store.context.insert(item)
+                if item.kind == .task, !item.isRemoved { newItems.append(item) }
+            }
         } else if record.recordType == "Completion",
                   let text = record["itemID"] as? String, let itemID = UUID(uuidString: text),
                   let date = record["date"] as? Date,
@@ -263,6 +272,7 @@ final class CloudSyncService {
             completion.rewardID = (record["rewardID"] as? String).flatMap { UUID(uuidString: $0) }
             completion.needsUpload = false
             store.context.insert(completion)
+            if isRecent(record) { newCompletions.append(completion) }
         } else if record.recordType == "Reward", let id = UUID(uuidString: record.recordID.recordName) {
             let existing = store.allRewards().first { $0.id == id }
             if existing?.needsUpload == true { return }
