@@ -44,8 +44,11 @@ struct CaregiverTabView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let _ = Theme.applyAppearance()
     CaregiverTabView(container: AppContainer(store: DemoData.caregiver()), learnerName: "Rashed")
         .arabicPreview()
 }
+
+#endif

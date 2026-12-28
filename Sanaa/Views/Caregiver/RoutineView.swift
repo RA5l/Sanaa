@@ -330,6 +330,7 @@ struct RoutineView: View {
     }
 }
 
+#if DEBUG
 #Preview("Routine") {
     let _ = Theme.applyAppearance()
     RoutineView(viewModel: RoutineViewModel(store: DemoData.caregiver()), onSetup: {}, onLink: {})
@@ -341,3 +342,5 @@ struct RoutineView: View {
     RoutineView(viewModel: RoutineViewModel(store: DemoData.caregiver(empty: true)), onSetup: {}, onLink: {})
         .arabicPreview()
 }
+
+#endif

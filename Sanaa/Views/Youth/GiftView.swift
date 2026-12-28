@@ -231,6 +231,7 @@ struct GiftView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let store = DemoData.caregiver()
     let box = store.items().first { $0.kind == .box }!
@@ -238,3 +239,5 @@ struct GiftView: View {
         .padding(16)
         .arabicPreview()
 }
+
+#endif

@@ -248,7 +248,10 @@ struct AddRewardSheet: View {
     }
 }
 
+#if DEBUG
 #Preview {
     AddRewardSheet(viewModel: RewardsViewModel(store: DemoData.caregiver(), media: PreviewMediaService()))
         .arabicPreview()
 }
+
+#endif

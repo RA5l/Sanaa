@@ -121,6 +121,7 @@ extension RewardKind {
     }
 }
 
+#if DEBUG
 #Preview("Rewards") {
     let _ = Theme.applyAppearance()
     RewardsView(viewModel: RewardsViewModel(store: DemoData.caregiver(), media: PreviewMediaService()))
@@ -132,3 +133,5 @@ extension RewardKind {
     RewardsView(viewModel: RewardsViewModel(store: DemoData.caregiver(empty: true), media: PreviewMediaService()))
         .arabicPreview()
 }
+
+#endif
