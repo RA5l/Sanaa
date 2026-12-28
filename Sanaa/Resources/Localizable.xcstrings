@@ -1,9 +1,7 @@
 {
   "sourceLanguage" : "ar",
   "strings" : {
-    "" : {
-
-    },
+    "" : {},
     "addTask.daily" : {
       "localizations" : {
         "ar" : {
@@ -650,6 +648,94 @@
         }
       }
     },
+    "notify.boxOpened %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ فتح الصندوق 🎁 %2$@"
+          }
+        }
+      }
+    },
+    "notify.morning.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روتينك اليوم جاهز، هيا نبدأ!"
+          }
+        }
+      }
+    },
+    "notify.morning.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صباح الخير ☀️"
+          }
+        }
+      }
+    },
+    "notify.morning.title.name %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صباح الخير يا %@ ☀️"
+          }
+        }
+      }
+    },
+    "notify.newTasks.body %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُضيفت %lld مهام جديدة لروتينك"
+          }
+        }
+      }
+    },
+    "notify.newTasks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندك مهمة جديدة ✨"
+          }
+        }
+      }
+    },
+    "notify.taskDone %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ أنجز مهمة: %2$@ ✅"
+          }
+        }
+      }
+    },
+    "onboarding.nameHint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنستخدم الاسم في الروتين والتنبيهات"
+          }
+        }
+      }
+    },
     "onboarding.namePlaceholder" : {
       "localizations" : {
         "ar" : {
@@ -686,6 +772,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خلصت %1$lld من %2$lld مهام"
+          }
+        }
+      }
+    },
+    "reminder.enabled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل التذكير"
+          }
+        }
+      }
+    },
+    "reminder.message %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يصل تنبيه لجوال %@ كل صباح ليبدأ روتينه"
+          }
+        }
+      }
+    },
+    "reminder.time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوقت"
+          }
+        }
+      }
+    },
+    "reminder.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تذكير الصباح"
           }
         }
       }

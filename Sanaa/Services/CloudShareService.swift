@@ -7,6 +7,7 @@
 
 import CloudKit
 import UIKit
+import UserNotifications
 
 /// Everything about CKShare: create it, check it, accept it.
 final class CloudShareService {
@@ -72,6 +73,19 @@ extension Notification.Name {
 // MARK: - iOS tells these two classes that a link was tapped
 
 final class SanaaAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        UNUserNotificationCenter.current().delegate = NotificationService.shared
+        return true
+    }
+
+    // iCloud sends a silent push when the other phone changes something.
+    func application(_ application: UIApplication,
+                     didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
+        await NotificationService.shared.handleRemoteNotification()
+        return .newData
+    }
+
     func application(_ application: UIApplication,
                      configurationForConnecting session: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {

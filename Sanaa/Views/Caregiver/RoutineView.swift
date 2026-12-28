@@ -4,6 +4,7 @@ import Accessibility
 struct RoutineView: View {
     @State private var viewModel: RoutineViewModel
     @State private var editMode: EditMode = .inactive
+    @State private var isReminderPresented = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var layoutDirection
@@ -39,6 +40,10 @@ struct RoutineView: View {
                     )
                     .presentationDragIndicator(.visible)
                 }
+                .sheet(isPresented: $isReminderPresented) {
+                    ReminderSheet(learnerName: learnerName)
+                        .environment(\.layoutDirection, layoutDirection)
+                }
                 .sheet(isPresented: $viewModel.isBoxAlertPresented) {
                     boxRule.environment(\.layoutDirection, layoutDirection)
                 }
@@ -55,6 +60,11 @@ struct RoutineView: View {
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             Button("routine.link", systemImage: "link", action: onLink)
+                .labelStyle(.iconOnly)
+        }
+        ToolbarSpacer(.fixed, placement: .topBarLeading)
+        ToolbarItem(placement: .topBarLeading) {
+            Button("reminder.title", systemImage: "bell") { isReminderPresented = true }
                 .labelStyle(.iconOnly)
         }
         if !viewModel.isEmpty {
@@ -342,5 +352,4 @@ struct RoutineView: View {
     RoutineView(viewModel: RoutineViewModel(store: DemoData.caregiver(empty: true)), onSetup: {}, onLink: {})
         .arabicPreview()
 }
-
 #endif

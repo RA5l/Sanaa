@@ -30,6 +30,7 @@ final class CloudSyncService {
             syncAgain = false
             do {
                 guard let (database, zone) = try await location() else { return }
+                await ensureSubscriptions(in: database, zone: zone)
                 try await upload(to: database, zone: zone)
                 try await download(from: database, zone: zone)
             } catch {
@@ -67,12 +68,58 @@ final class CloudSyncService {
         }
     }
 
+    /// Silent pushes keep both phones in sync. The caregiver also gets an alert
+    /// when a task is done or a box is opened.
+    private func ensureSubscriptions(in database: CKDatabase, zone: CKRecordZone.ID) async {
+        guard let role = UserDefaults.standard.string(forKey: "userRole") else { return }
+        let key = "subscriptions.v1.\(role).\(zone.ownerName)"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+
+        let silent = CKSubscription.NotificationInfo()
+        silent.shouldSendContentAvailable = true
+        let changes = CKDatabaseSubscription(subscriptionID: "\(role)-changes")
+        changes.notificationInfo = silent
+        var subscriptions: [CKSubscription] = [changes]
+        if role == "caregiver" {
+            subscriptions.append(completionAlert(id: "task-done", kind: "task",
+                                                 key: "notify.taskDone %@ %@", field: "title", zone: zone))
+            subscriptions.append(completionAlert(id: "box-opened", kind: "box",
+                                                 key: "notify.boxOpened %@ %@", field: "rewardName", zone: zone))
+        }
+        do {
+            _ = try await database.modifySubscriptions(saving: subscriptions, deleting: [])
+            UserDefaults.standard.set(true, forKey: key)
+        } catch {
+            print("Saving subscriptions failed: \(error)")
+        }
+    }
+
+    private func completionAlert(id: String, kind: String, key: String, field: String,
+                                 zone: CKRecordZone.ID) -> CKQuerySubscription {
+        let subscription = CKQuerySubscription(
+            recordType: "Completion", predicate: NSPredicate(format: "kind == %@", kind),
+            subscriptionID: id, options: [.firesOnRecordCreation])
+        subscription.zoneID = zone
+        let info = CKSubscription.NotificationInfo()
+        info.alertLocalizationKey = key
+        info.alertLocalizationArgs = ["learnerName", field]
+        info.soundName = "default"
+        info.shouldSendContentAvailable = true
+        subscription.notificationInfo = info
+        return subscription
+    }
+
     private func upload(to database: CKDatabase, zone: CKRecordZone.ID) async throws {
         var records: [CKRecord] = []
         var whenSent: [String: Date] = [:]
         let items = store.items().filter(\.needsUpload)
         let done = store.completions().filter(\.needsUpload)
         let rewards = store.allRewards().filter(\.needsUpload)
+        let allItems = Dictionary(store.items().map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let rewardNames = Dictionary(store.allRewards().map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+        let defaults = UserDefaults.standard
+        let sendsSettings = defaults.string(forKey: "userRole") == "caregiver"
+            && defaults.bool(forKey: NotificationService.Keys.settingsNeedUpload)
 
         // Photos and videos are sent as files. Delete them when we finish.
         var temporaryFiles: [URL] = []
@@ -108,6 +155,19 @@ final class CloudSyncService {
             record["itemID"] = completion.itemID.uuidString
             record["date"] = completion.date
             record["rewardID"] = completion.rewardID?.uuidString
+            // Read by the caregiver's notification, not by the app.
+            let item = allItems[completion.itemID]
+            record["title"] = item?.title
+            record["kind"] = item?.kind.rawValue
+            record["rewardName"] = completion.rewardID.flatMap { rewardNames[$0] }
+            record["learnerName"] = defaults.string(forKey: "learnerName")
+            records.append(record)
+        }
+        if sendsSettings {
+            let record = CKRecord(recordType: "FamilySettings", recordID: .init(recordName: "settings", zoneID: zone))
+            record["learnerName"] = defaults.string(forKey: "learnerName")
+            record["reminderEnabled"] = defaults.bool(forKey: NotificationService.Keys.reminderEnabled) ? 1 : 0
+            record["reminderMinutes"] = NotificationService.shared.reminderMinutes
             records.append(record)
         }
         for reward in rewards {
@@ -139,6 +199,9 @@ final class CloudSyncService {
                     item.needsUpload = false
                 }
                 done.first { $0.id == id.recordName }?.needsUpload = false
+                if id.recordName == "settings" {
+                    defaults.set(false, forKey: NotificationService.Keys.settingsNeedUpload)
+                }
                 if let reward = rewards.first(where: { $0.id.uuidString == id.recordName }),
                    reward.updatedAt == whenSent[id.recordName] {
                     reward.needsUpload = false
@@ -163,7 +226,14 @@ final class CloudSyncService {
     }
 
     private func apply(_ record: CKRecord) {
-        if record.recordType == "RoutineItem", let id = UUID(uuidString: record.recordID.recordName) {
+        if record.recordType == "FamilySettings" {
+            guard UserDefaults.standard.string(forKey: "userRole") == "learner" else { return }
+            NotificationService.shared.applyFromCloud(
+                learnerName: record["learnerName"] as? String ?? "",
+                reminderEnabled: (record["reminderEnabled"] as? Int) == 1,
+                reminderMinutes: record["reminderMinutes"] as? Int ?? NotificationService.defaultReminderMinutes
+            )
+        } else if record.recordType == "RoutineItem", let id = UUID(uuidString: record.recordID.recordName) {
             let existing = store.items().first { $0.id == id }
             if existing?.needsUpload == true { return }   // keep our unsent change
 

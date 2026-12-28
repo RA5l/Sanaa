@@ -19,6 +19,7 @@ struct OnboardingView: View {
     @AppStorage("userRole") private var role = ""
     @AppStorage("learnerName") private var learnerName = ""
     @State private var nameDraft = ""
+    @FocusState private var isNameFocused: Bool
     @AppStorage("didOfferLink") private var didOfferLink = false
     @State private var showFirstLink = false
     @AppStorage("isLinked") private var isLinked = false
@@ -76,6 +77,12 @@ struct OnboardingView: View {
         .onChange(of: scenePhase) {
             if scenePhase == .active { Task { await CloudSyncService.shared.sync() } }
         }
+        .task(id: role) {
+            await NotificationService.shared.setUp()
+        }
+        .onChange(of: learnerName) {
+            if role == "caregiver" { NotificationService.shared.settingsChanged() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .sanaaShareAccepted)) { _ in
             Task { await CloudSyncService.shared.sync() }
         }
@@ -114,30 +121,66 @@ struct OnboardingView: View {
         .buttonStyle(.plain)
     }
 
+    private var trimmedName: String {
+        nameDraft.trimmingCharacters(in: .whitespaces)
+    }
+
     private var nameEntry: some View {
         VStack(spacing: 24) {
-            Text("onboarding.namePrompt").font(.appButton)
+            Spacer()
+            Image("RoleLearner")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 200, height: 150, alignment: .bottom)
+                .padding(.top, 20)
+                .frame(width: 240, height: 180)
+                .background(beige, in: .rect(cornerRadius: 32))
+                .accessibilityHidden(true)
+            VStack(spacing: 8) {
+                Text("onboarding.namePrompt")
+                    .font(.appTitle)
+                Text("onboarding.nameHint")
+                    .font(.appCallout)
+                    .foregroundStyle(Color.secondaryInk)
+            }
+            .multilineTextAlignment(.center)
             TextField("onboarding.namePlaceholder", text: $nameDraft)
-                .textFieldStyle(.roundedBorder)
-            Button("common.next") {
-                learnerName = nameDraft.trimmingCharacters(in: .whitespaces)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(navy)
-            .disabled(nameDraft.trimmingCharacters(in: .whitespaces).isEmpty)
+                .font(.appBody)
+                .multilineTextAlignment(.center)
+                .submitLabel(.next)
+                .focused($isNameFocused)
+                .onSubmit(saveName)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 52)
+                .background(.white, in: .rect(cornerRadius: 14))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(isNameFocused ? Color.ink : Color.cardBorder)
+                }
+            Spacer()
+            PrimaryButton("common.next", action: saveName)
+                .disabled(trimmedName.isEmpty)
         }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(navy)
+        .padding(24)
+        .background(Color.white)
         .overlay(alignment: .topLeading) {
-            Button { role = "" } label: {
-                Image(systemName: "chevron.backward")
-                    .font(.title3.bold())
-                    .foregroundStyle(navy)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel(Text("common.back"))
-            .padding(16)
+            Button("common.back", systemImage: "chevron.backward") { role = "" }
+                .labelStyle(.iconOnly)
+                .font(.title2)
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.circle)
+                .controlSize(.large)
+                .tint(navy)
+                .padding(16)
         }
+        .animation(.smooth, value: isNameFocused)
+        .onAppear { isNameFocused = true }
+    }
+
+    private func saveName() {
+        guard !trimmedName.isEmpty else { return }
+        learnerName = trimmedName
     }
 }
 

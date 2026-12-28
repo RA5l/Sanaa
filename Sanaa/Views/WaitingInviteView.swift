@@ -25,9 +25,15 @@ struct WaitingInviteView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                roundButton("chevron.backward", "common.back", action: onBack)
+                Button("common.back", systemImage: "chevron.backward", action: onBack)
+                    .labelStyle(.iconOnly)
+                    .font(.title2)
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.circle)
+                    .controlSize(.large)
+                    .tint(navy)
                 Spacer()
-                roundButton("speaker.wave.2.fill", "common.listen") { speak() }
+                SpeakerButton { speak() }
             }
 
             Spacer()
@@ -71,31 +77,24 @@ struct WaitingInviteView: View {
                 Task { await check() }
             } label: {
                 ZStack {
+                    Text("waiting.check")
+                        .font(.appButton)
+                        .opacity(isChecking ? 0 : 1)
                     if isChecking {
                         ProgressView().tint(.white)
-                    } else {
-                        Text("waiting.check").font(.appButton)
                     }
                 }
                 .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 56)
-                .background(navy, in: Capsule())
+                .frame(maxWidth: .infinity)
             }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .tint(navy)
             .disabled(isChecking)
         }
         .padding(24)
         .background(Color.white)
-    }
-
-    private func roundButton(_ icon: String, _ label: LocalizedStringKey,
-                             action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: icon)
-                .foregroundStyle(navy)
-                .frame(width: 48, height: 48)
-                .background(Color(.systemGray6), in: Circle())
-        }
-        .accessibilityLabel(Text(label))
     }
 
     private func speak() {
