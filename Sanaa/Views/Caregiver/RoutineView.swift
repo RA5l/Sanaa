@@ -1,10 +1,12 @@
 import SwiftUI
+import TipKit
 import Accessibility
 
 struct RoutineView: View {
     @State private var viewModel: RoutineViewModel
     @State private var editMode: EditMode = .inactive
     @State private var isReminderPresented = false
+    private let undoTip = UndoTaskTip()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var layoutDirection
@@ -40,6 +42,7 @@ struct RoutineView: View {
                     )
                     .presentationDragIndicator(.visible)
                 }
+                .sensoryFeedback(.success, trigger: viewModel.progress.done) { old, new in new < old }
                 .sheet(isPresented: $isReminderPresented) {
                     ReminderSheet(learnerName: learnerName)
                         .environment(\.layoutDirection, layoutDirection)
@@ -53,6 +56,9 @@ struct RoutineView: View {
                     AccessibilityNotification.Announcement(String(localized: "routine.boxAdded")).post()
                 }
                 .onAppear { viewModel.load() }
+                .onChange(of: viewModel.hasUndoableTasks, initial: true) {
+                    UndoTaskTip.hasFinishedTask = viewModel.hasUndoableTasks
+                }
                 .onReceive(NotificationCenter.default.publisher(for: .sanaaDidSync)) { _ in
                     withAnimation(.smooth) { viewModel.load() }
                 }
@@ -128,16 +134,30 @@ struct RoutineView: View {
             Section {
                 progressCard
             }
-            Section("routine.today") {
+            Section {
                 ForEach(viewModel.todayItems) { item in
+                    let canUndo = !editMode.isEditing && viewModel.canUndo(item)
                     row(item)
+                        .popoverTip(item.id == firstUndoableID ? undoTip : nil, arrowEdge: .top)
                         .onTapGesture { if editMode.isEditing { viewModel.edit(item) } }
                         .moveDisabled(!editMode.isEditing || viewModel.isDone(item))
                         .deleteDisabled(!editMode.isEditing)
+                        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                            if canUndo {
+                                Button("routine.undo", systemImage: "arrow.uturn.backward") {
+                                    undoTip.invalidate(reason: .actionPerformed)
+                                    withAnimation(reduceMotion ? nil : .smooth) { viewModel.undo(item) }
+                                }
+                                .tint(.ink)
+                            }
+                        }
+                        .accessibilityHint(canUndo ? Text("routine.undo.hint") : Text(verbatim: ""))
                         .listRowBackground(item.id == viewModel.addedBoxID ? Color.accent.opacity(0.2) : nil)
                 }
                 .onMove(perform: viewModel.moveToday)
                 .onDelete(perform: viewModel.deleteToday)
+            } header: {
+                Text("routine.today")
             }
             if !viewModel.upcomingItems.isEmpty {
                 Section {
@@ -156,6 +176,10 @@ struct RoutineView: View {
         }
         .font(.appBody)
         .animation(reduceMotion ? nil : .smooth, value: viewModel.todayItems.map(\.id))
+    }
+
+    private var firstUndoableID: UUID? {
+        editMode.isEditing ? nil : viewModel.todayItems.first(where: viewModel.canUndo)?.id
     }
 
     private var progressCard: some View {

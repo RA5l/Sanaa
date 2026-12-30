@@ -81,7 +81,7 @@ final class SanaaAppDelegate: NSObject, UIApplicationDelegate {
     }
 
     func application(_ application: UIApplication,
-                     didFailToRegisterForRemoteNotificationsWithDeviceToken error: Error) {
+                     didFailToRegisterForRemoteNotificationsWithError error: Error) {
         print("Push registration failed: \(error)")
     }
 

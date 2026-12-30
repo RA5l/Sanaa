@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 @main
 struct SanaaApp: App {
@@ -14,6 +15,7 @@ struct SanaaApp: App {
 
     init() {
         Theme.applyAppearance()
+        try? Tips.configure([.displayFrequency(.immediate)])
     }
 
     var body: some Scene {

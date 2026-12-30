@@ -97,6 +97,17 @@ final class DataStore {
         saveAndSync()
     }
 
+    /// Gives a finished task back to the journey owner, for when "done" was tapped by mistake.
+    func undoCompletion(of item: RoutineItem, on date: Date = Date()) {
+        let matches = completions(on: date).filter { $0.itemID == item.id }
+        guard !matches.isEmpty else { return }
+        for completion in matches {
+            CloudSyncService.shared.deleteLater(completion.id)
+            context.delete(completion)
+        }
+        saveAndSync()
+    }
+
     // MARK: - Rewards
 
     func allRewards() -> [Reward] {

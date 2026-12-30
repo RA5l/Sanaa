@@ -24,6 +24,17 @@ final class CloudSyncService {
     private var store: DataStore { DataStore.shared }
     private var share: CloudShareService { CloudShareService.shared }
 
+    private let deletionsKey = "pendingDeletions"
+    private var pendingDeletions: [String] {
+        get { UserDefaults.standard.stringArray(forKey: deletionsKey) ?? [] }
+        set { UserDefaults.standard.set(newValue, forKey: deletionsKey) }
+    }
+
+    /// Removes the record from iCloud on the next sync.
+    func deleteLater(_ recordName: String) {
+        if !pendingDeletions.contains(recordName) { pendingDeletions.append(recordName) }
+    }
+
     func sync() async {
         if isSyncing { syncAgain = true; return }
         isSyncing = true
@@ -194,6 +205,25 @@ final class CloudSyncService {
                 }
             }
         }
+
+        let deletions = pendingDeletions
+        if !deletions.isEmpty {
+            let result = try await database.modifyRecords(
+                saving: [], deleting: deletions.map { CKRecord.ID(recordName: $0, zoneID: zone) },
+                savePolicy: .changedKeys, atomically: false)
+            var finished: Set<String> = []
+            for (id, outcome) in result.deleteResults {
+                switch outcome {
+                case .success:
+                    finished.insert(id.recordName)
+                case .failure(let error as CKError) where error.code == .unknownItem:
+                    finished.insert(id.recordName)
+                case .failure(let error):
+                    print("Deleting \(id.recordName) failed: \(error)")
+                }
+            }
+            pendingDeletions = pendingDeletions.filter { !finished.contains($0) }
+        }
         try store.context.save()
     }
 
@@ -216,9 +246,12 @@ final class CloudSyncService {
         }
         while more {
             let changes = try await database.recordZoneChanges(inZoneWith: zone, since: token)
-            if !changes.modificationResultsByID.isEmpty { received = true }
+            if !changes.modificationResultsByID.isEmpty || !changes.deletions.isEmpty { received = true }
             for (_, result) in changes.modificationResultsByID {
                 apply(try result.get().record)
+            }
+            for deletion in changes.deletions where deletion.recordType == "Completion" {
+                removeCompletion(named: deletion.recordID.recordName)
             }
             try store.context.save()
             token = changes.changeToken
@@ -229,6 +262,15 @@ final class CloudSyncService {
     /// Only changes from the last hour are announced, so a fresh install stays quiet.
     private func isRecent(_ record: CKRecord) -> Bool {
         (record.creationDate ?? .now).timeIntervalSinceNow > -3600
+    }
+
+    /// The caregiver gave a task back, so it shows again on the journey owner's phone.
+    private func removeCompletion(named id: String) {
+        guard let completion = store.completions().first(where: { $0.id == id }) else { return }
+        store.context.delete(completion)
+        if UserDefaults.standard.string(forKey: "userRole") == "learner" {
+            UserDefaults.standard.set("", forKey: "celebratedDay")
+        }
     }
 
     private func apply(_ record: CKRecord) {
@@ -266,6 +308,7 @@ final class CloudSyncService {
         } else if record.recordType == "Completion",
                   let text = record["itemID"] as? String, let itemID = UUID(uuidString: text),
                   let date = record["date"] as? Date,
+                  !pendingDeletions.contains(record.recordID.recordName),
                   !store.completions().contains(where: { $0.id == record.recordID.recordName }) {
             let completion = Completion(itemID: itemID, date: date)
             completion.id = record.recordID.recordName

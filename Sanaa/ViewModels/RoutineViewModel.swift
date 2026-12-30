@@ -62,6 +62,22 @@ final class RoutineViewModel {
         completions.contains { $0.itemID == item.id }
     }
 
+    func canUndo(_ item: RoutineItem) -> Bool {
+        item.kind == .task && isDone(item)
+    }
+
+    var hasUndoableTasks: Bool {
+        todayItems.contains(where: canUndo)
+    }
+
+    func undo(_ item: RoutineItem) {
+        for completion in completions where completion.itemID == item.id {
+            NotificationService.shared.forget(completion.id)
+        }
+        store.undoCompletion(of: item, on: now())
+        load()
+    }
+
     func isTodayOnly(_ item: RoutineItem) -> Bool {
         if case .todayOnly = item.repeatRule { return true }
         return false

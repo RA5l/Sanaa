@@ -65,11 +65,13 @@ The app is Arabic-first and right-to-left throughout, built with Apple's native 
 - A morning reminder and an alert when a new task is added
 
 ### For the caregiver
-- A library of ready tasks in six categories, plus custom categories and tasks
+- A library of ready tasks in seven categories, including school, plus custom categories and tasks
 - Tasks are numbered in the order they are picked and set up one by one
 - Repeat rules: daily, specific weekdays, or today only
 - Gift boxes placed anywhere in the routine, with voice, photo or video rewards
 - Live progress, plus an alert when a task is done or a box is opened
+- Give a finished task back with a swipe when "done" was tapped by mistake; it returns to the journey owner within seconds
+- A one-time native tip shows the caregiver how to give a task back
 - A configurable morning reminder for the journey owner
 
 ### Linking
@@ -86,6 +88,7 @@ The app is Arabic-first and right-to-left throughout, built with Apple's native 
 | Storage | SwiftData |
 | Sync | CloudKit private and shared databases, `CKShare`, change tokens, database subscriptions |
 | Notifications | `UserNotifications`, local alerts built after each sync |
+| Onboarding tips | TipKit |
 | Media and speech | AVFoundation, `AVSpeechSynthesizer`, `CAEmitterLayer` |
 | Localization | String Catalogs (`Localizable.xcstrings`, `InfoPlist.xcstrings`), Arabic only |
 
@@ -142,10 +145,12 @@ Deploy schema changes to **Production** before shipping a TestFlight build.
 - Only the Cloud services touch CloudKit.
 - All user-facing text lives in the String Catalog with English keys. No literal UI strings in code.
 - Previews that use demo data are wrapped in `#if DEBUG`.
+- Task illustrations are added as 720 × 720 PNG files, not SVG, to keep builds fast.
 - Respect Reduce Motion, Dynamic Type and VoiceOver in every screen.
 
 ## Branching
 - `main` holds the released code.
+- `pre-usability-testing` keeps the version from before the usability testing feedback.
 - Work happens on `feature/<name>` branches and is merged into `main`.
 
 ## Team

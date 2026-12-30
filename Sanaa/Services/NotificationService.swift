@@ -91,6 +91,12 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         return true
     }
 
+    /// A task given back can be announced again when it is finished.
+    func forget(_ id: String) {
+        let seen = defaults.stringArray(forKey: "announcedIDs") ?? []
+        defaults.set(seen.filter { $0 != id }, forKey: "announcedIDs")
+    }
+
     /// Tells the journey owner about tasks the caregiver just added.
     func announceNewTasks(_ items: [RoutineItem]) {
         let added = items.filter { isNew($0.id.uuidString) }
@@ -120,6 +126,7 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
             }
             let today = RoutineRules.todayItems(from: DataStore.shared.items().filter { !$0.isRemoved }, on: .now)
             let progress = RoutineRules.progress(of: today, completions: DataStore.shared.completions(on: .now))
+            print("Alert progress: \(progress.done) of \(progress.total), today: \(today.map(\.title))")
             content.body = String(localized: "notify.progress \(progress.done) \(progress.total)")
             content.sound = .default
             content.threadIdentifier = "progress"

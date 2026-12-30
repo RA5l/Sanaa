@@ -1401,6 +1401,28 @@
         }
       }
     },
+    "routine.undo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرجاع المهمة"
+          }
+        }
+      }
+    },
+    "routine.undo.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجع المهمة لصاحب الرحلة عشان يسويها من جديد"
+          }
+        }
+      }
+    },
     "tab.rewards" : {
       "localizations" : {
         "ar" : {
@@ -1427,6 +1449,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المهام"
+          }
+        }
+      }
+    },
+    "tip.undo.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسحب المهمة المنجزة عشان ترجع له من جديد"
+          }
+        }
+      }
+    },
+    "tip.undo.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضغط «خلصت» بالغلط؟"
           }
         }
       }
